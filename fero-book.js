@@ -1,3 +1,5 @@
+import { createPageTurn } from './fero-page-turn.js?v=1';
+
 const reader = document.querySelector('#fero-book-reader');
 const stage = reader.querySelector('.fero-book-stage');
 const openingSpread = stage.firstElementChild;
@@ -18,7 +20,8 @@ let requestedSpread = 0;
 let requestId = 0;
 let documentPromise;
 let renderTasks = [];
-let touch;
+let drag;
+let activeTurn;
 
 function setPageOptions(count) {
   total = count;
@@ -80,9 +83,11 @@ function loadBook() {
   return documentPromise;
 }
 
-async function turnTo(spread, selectedPage = firstPage(spread)) {
+async function turnTo(spread, selectedPage = firstPage(spread), preview = null) {
   const target = Math.max(0, Math.min(spread, lastSpread()));
   if (target === requestedSpread) return;
+  if (activeTurn !== preview) activeTurn?.remove();
+  activeTurn = preview;
   const activeRequest = ++requestId;
   requestedSpread = target;
   updateControls(selectedPage);
@@ -125,14 +130,15 @@ async function turnTo(spread, selectedPage = firstPage(spread)) {
       if (activeRequest !== requestId) return;
     }
 
-    const direction = destination > currentSpread ? 1 : -1;
-    stage.replaceChildren(spreadElement);
-    if (!motion.matches) {
-      spreadElement.animate([
-        { transform: `translateX(${direction * 18}px) rotateY(${direction * -7}deg)`, opacity: 0.65 },
-        { transform: 'none', opacity: 1 },
-      ], { duration: 220, easing: 'ease-out' });
+    if (!motion.matches && Math.abs(destination - currentSpread) === 1) {
+      activeTurn ??= createPageTurn(stage, stage.firstElementChild, Math.sign(destination - currentSpread));
+      activeTurn?.reveal(spreadElement);
+      await activeTurn?.animateTo(1);
+      if (activeRequest !== requestId) return;
     }
+    activeTurn?.remove();
+    activeTurn = null;
+    stage.replaceChildren(spreadElement);
     currentSpread = destination;
     requestedSpread = destination;
     updateControls(destination === target ? Math.min(selectedPage, total) : firstPage(destination));
@@ -144,6 +150,8 @@ async function turnTo(spread, selectedPage = firstPage(spread)) {
   } catch {
     if (activeRequest !== requestId) return;
     cancelRenders();
+    activeTurn?.remove();
+    activeTurn = null;
     requestedSpread = currentSpread;
     updateControls();
     status.textContent = `${pageRange(target)} could not load. Try again or open the PDF.`;
@@ -168,20 +176,76 @@ reader.addEventListener('keydown', (event) => {
   event.preventDefault();
   turnTo(requestedSpread + (event.key === 'ArrowRight' ? 1 : -1));
 });
-stage.addEventListener('touchstart', (event) => {
-  touch = event.touches.length === 1 ? event.touches[0] : null;
-}, { passive: true });
-stage.addEventListener('touchcancel', () => { touch = null; });
-stage.addEventListener('touchend', (event) => {
-  if (!touch || event.touches.length > 0) return;
-  const end = Array.from(event.changedTouches).find((point) => point.identifier === touch.identifier);
-  if (end) {
-    const x = end.clientX - touch.clientX;
-    const y = end.clientY - touch.clientY;
-    if (Math.abs(x) >= 48 && Math.abs(x) > Math.abs(y) * 1.5) turnTo(requestedSpread + (x < 0 ? 1 : -1));
+stage.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0 || drag || requestedSpread !== currentSpread) return;
+  const bounds = stage.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width;
+  const y = (event.clientY - bounds.top) / bounds.height;
+  const isTouch = event.pointerType === 'touch';
+  const direction = isTouch ? 0 : x < .24 ? -1 : x > .76 ? 1 : 0;
+  if (!isTouch && (!direction || !canTurn(direction))) return;
+  activeTurn?.remove();
+  activeTurn = null;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: bounds.width,
+    corner: y >= .5 ? 1 : -1, direction, isTouch, start: performance.now(), preview: null };
+  stage.setPointerCapture(event.pointerId);
+});
+
+function canTurn(direction) {
+  return direction > 0 ? currentSpread < lastSpread() : currentSpread > 0;
+}
+
+stage.addEventListener('pointermove', (event) => {
+  if (!drag || drag.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+  drag.direction ||= dx < 0 ? 1 : -1;
+  const travel = -dx * drag.direction;
+  if (!canTurn(drag.direction) || motion.matches) return;
+  if (travel > 0 && !drag.preview) {
+    drag.preview = createPageTurn(stage, stage.firstElementChild, drag.direction, drag.corner);
+    activeTurn = drag.preview;
+    if (drag.preview) stage.classList.add('is-dragging');
   }
-  touch = null;
-}, { passive: true });
+  const fraction = Math.max(0, Math.min(.86, travel / drag.width));
+  drag.preview?.draw(Math.acos(1 - 2 * fraction) / Math.PI);
+});
+
+async function releasePointer(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  const finished = drag;
+  drag = null;
+  stage.classList.remove('is-dragging');
+  const dx = event.clientX - finished.x;
+  const dy = event.clientY - finished.y;
+  const direction = finished.direction || (dx < 0 ? 1 : -1);
+  const travel = -dx * direction;
+  const quickFlick = travel > 36 && travel / (performance.now() - finished.start) > .5;
+  const threshold = finished.isTouch ? 48 : Math.max(48, finished.width * .16);
+  if (event.type === 'pointerup' && canTurn(direction) && (travel >= threshold || quickFlick) &&
+      travel > Math.abs(dy) * 1.2) {
+    const target = currentSpread + direction;
+    turnTo(target, firstPage(target), finished.preview);
+  } else if (finished.preview) {
+    await finished.preview.animateTo(0);
+    if (activeTurn === finished.preview) {
+      finished.preview.remove();
+      activeTurn = null;
+    }
+  }
+}
+
+stage.addEventListener('pointerup', releasePointer);
+stage.addEventListener('pointercancel', releasePointer);
+stage.addEventListener('lostpointercapture', releasePointer);
+
+const warmup = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  warmup.disconnect();
+  loadBook().catch(() => {});
+}, { rootMargin: '180px' });
+warmup.observe(stage);
 
 setPageOptions(total);
 updateControls();
