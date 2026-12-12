@@ -2,8 +2,9 @@
   border-top: 1px solid #555753;
 }
 
-.fero-book-reader {
-  width: min(100%, 920px);
+.fero-page #process-book .fero-book-reader {
+  grid-column: 1 / -1;
+  width: 100%;
   margin-top: 8px;
   color: var(--book-cream);
 }
@@ -68,9 +69,8 @@
 }
 
 .fero-book-stage {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 18 / 13;
+  position: relative;
+  aspect-ratio: 36 / 13;
   overflow: hidden;
   perspective: 1200px;
   background: #202222;
@@ -78,7 +78,24 @@
   touch-action: pan-y pinch-zoom;
 }
 
-.fero-book-stage :is(img, canvas) {
+.fero-book-spread {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.fero-book-spread::after {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: #0005;
+  content: "";
+  pointer-events: none;
+}
+
+.fero-book-spread :is(img, canvas) {
   display: block;
   width: 100%;
   height: 100%;

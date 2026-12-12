@@ -328,8 +328,8 @@ html {scroll-padding-top:84px;}
 @media(max-width:950px){.fero-page .fero-decision-grid{grid-template-columns:1fr;gap:8px}}
 @media(max-width:760px){.fero-page :is(.fero-comparison,.fero-evidence-grid,.fero-evidence-overview,.fero-outcome-grid){grid-template-columns:minmax(0,1fr)}.fero-page .fero-outcome{padding:18px}.fero-page .fero-decision-grid article{padding:18px 0}}
 </style><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
-  <link rel="stylesheet" href="fero-book.css">
-  <script type="module" src="fero-book.js"></script>
+  <link rel="stylesheet" href="fero-book.css?v=spread-1">
+  <script type="module" src="fero-book.js?v=spread-1"></script>
 </head>
 <body class="fero-page">
   <header class="site-header">
@@ -411,16 +411,19 @@ html {scroll-padding-top:84px;}
     <p class="fero-section-intro">61 pages of research, sketches, CAD development, and prototyping.</p>
   </div>
   <div id="fero-book-reader" class="fero-book-reader" data-pages="61">
-    <div class="fero-book-controls" role="group" aria-label="Page controls" hidden>
-      <button type="button" data-book-step="-1" aria-label="Previous page" aria-disabled="true">← Previous</button>
+    <div class="fero-book-controls" role="group" aria-label="Spread controls" hidden>
+      <button type="button" data-book-step="-1" aria-label="Previous spread" aria-disabled="true">← Previous</button>
       <label class="fero-book-page-choice">Page <select aria-label="Jump to page"></select> <span data-book-total>of 61</span></label>
-      <button type="button" data-book-step="1" aria-label="Next page">Next →</button>
+      <button type="button" data-book-step="1" aria-label="Next spread">Next →</button>
     </div>
-    <div class="fero-book-stage" role="group" aria-label="Book page. Use the left and right arrow keys or swipe to turn pages.">
-      <img src="assets/fero-process/book-cover.webp" width="1296" height="936" loading="lazy" decoding="async" alt="Ferō design process book cover. Detachable scooter trailer by Halimah Alossaimi, Fall 2026.">
+    <div class="fero-book-stage" role="group" aria-label="Book spread. Use the left and right arrow keys or swipe to turn spreads.">
+      <div class="fero-book-spread">
+        <img src="assets/fero-process/book-cover.webp" width="1296" height="936" loading="lazy" decoding="async" alt="Page 1. Ferō design process book cover by Halimah Alossaimi, Fall 2026.">
+        <img src="assets/fero-process/book-contents.webp" width="1296" height="936" loading="lazy" decoding="async" alt="Page 2. Contents of the Ferō design process book.">
+      </div>
     </div>
     <div class="fero-book-footer">
-      <p class="fero-book-status" data-book-status role="status">Page 1 of 61</p>
+      <p class="fero-book-status" data-book-status role="status">Pages 1–2 of 61</p>
       <div class="fero-book-pdf-links">
         <a href="assets/fero-process/Fero_ProcessBook_Web.pdf" target="_blank" rel="noopener" data-book-pdf>Open full-size PDF ↗</a>
         <a href="assets/fero-process/Fero_ProcessBook_Web.pdf" download="Fero_ProcessBook_HalimahAlossaimi.pdf">Download PDF ↓</a>
