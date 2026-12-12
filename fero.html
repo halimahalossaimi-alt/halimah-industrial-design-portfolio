@@ -428,7 +428,7 @@ const links=[...document.querySelectorAll('.fero-index a')];
 const sections=[...document.querySelectorAll('main>section[id]')];
 const group={overview:'overview',brief:'overview',research:'research',direction:'direction',development:'direction',fabrication:'fabrication',system:'system',colors:'system',reflection:'reflection'};
 let queued=false;
-function updateIndex(){queued=false;let active='overview';for(const s of sections)if(s.getBoundingClientRect().top<=140)active=group[s.id]||active;links.forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function updateIndex(){queued=false;let active='overview';for(const s of sections)if(s.getBoundingClientRect().top<=180)active=group[s.id]||active;links.forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(updateIndex);}},{passive:true});updateIndex();
 // Image viewer with keyboard navigation and captions.
 const dialog=document.createElement('dialog');dialog.className='fero-image-dialog';dialog.setAttribute('aria-label','Ferō image gallery');
