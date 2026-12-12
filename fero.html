@@ -250,6 +250,7 @@ body.fero-page .fero-image-dialog button { background:var(--book-charcoal); colo
 .fero-page .fero-viewer-reset {border:1px solid #ff762f;background:transparent;color:#ff9e70;padding:9px 14px;cursor:pointer;font:500 .8rem "IBM Plex Mono",monospace;}
 .fero-page .fero-viewer-reset:hover {background:#ff762f;color:#151718;}
 @media(max-width:760px){.fero-page .fero-hero-viewer{grid-column:auto;grid-row:auto;}.fero-page .fero-hero-viewer model-viewer{height:360px;}}
+.fero-page .fero-model-stage{position:relative;height:clamp(360px,43vw,620px);}.fero-page .fero-model-stage model-viewer{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .3s;}.fero-page .fero-model-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}.fero-page .fero-model-stage.is-loaded model-viewer{opacity:1;}.fero-page .fero-model-stage.is-loaded .fero-model-fallback{visibility:hidden;}@media(max-width:760px){.fero-page .fero-model-stage{height:360px;}}
 </style><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
 <body class="fero-page">
@@ -268,7 +269,7 @@ body.fero-page .fero-image-dialog button { background:var(--book-charcoal); colo
 <section class="fero-hero shell">
 <p class="eyebrow">Industrial design · ASU MID · Fall 2026</p><h1>Ferō</h1>
 <p class="fero-lead">Ride. Detach. Roll.<br>I designed Ferō to help students carry more on their scooter commute, then keep their belongings with them on foot. The project grew from rider interviews into a detailed CAD model and an assembled, painted prototype.</p>
-<div class="fero-hero-viewer"><model-viewer id="fero-current-model" src="assets/fero-current.glb?v=current-1" poster="assets/fero-process/hero-claret.webp?v=current-3" camera-controls touch-action="pan-y" camera-orbit="35deg 65deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1.15" environment-image="neutral" interaction-prompt="auto" alt="Interactive Ferō cargo trailer in Claret. Drag to rotate and pinch to zoom."></model-viewer><p class="fero-viewer-hint">Explore Ferō in 3D · Drag to rotate · Pinch to zoom</p><button class="fero-viewer-reset" type="button">Reset view ↗</button></div>
+<div class="fero-hero-viewer"><div class="fero-model-stage"><img class="fero-model-fallback" src="assets/fero-process/hero-claret.webp?v=current-3" alt="Ferō in Claret with graphite base"><model-viewer id="fero-current-model" src="assets/fero-current.glb?v=current-1" poster="assets/fero-process/hero-claret.webp?v=current-3" camera-controls touch-action="pan-y" camera-orbit="35deg 65deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1.15" environment-image="neutral" interaction-prompt="auto" alt="Interactive Ferō cargo trailer in Claret. Drag to rotate and pinch to zoom."></model-viewer></div><p class="fero-viewer-hint">Explore Ferō in 3D · Drag to rotate · Pinch to zoom</p><button class="fero-viewer-reset" type="button">Reset view ↗</button></div>
 </section>
 <nav class="fero-index shell" aria-label="Ferō process sections"><a href="#brief">01 Brief</a><a href="#research">02 Research</a><a href="#direction">03 Explore</a><a href="#development">04 Develop</a><a href="#fabrication">05 Build</a><a href="#system">06 Features</a><a href="#colors">07 Colors</a><a href="#reflection">08 Reflection</a></nav>
 
@@ -366,5 +367,5 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoun
 const finishes={claret:'Claret · #733F46 shell · Neon orange accent · Selected prototype finish',moss:'Moss · #4F5D4A shell · Electric lime accent',dune:'Dune · #B49B78 shell · Electric blue accent'};
 document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-color]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));document.querySelector('#fero-color-status').textContent=finishes[button.dataset.color];}));
 })();</script>
-<script>document.querySelector('.fero-viewer-reset').addEventListener('click',()=>{const m=document.querySelector('#fero-current-model');m.cameraOrbit='35deg 65deg auto';m.fieldOfView='30deg';m.cameraTarget='auto auto auto';});</script></body>
+<script>const feroViewer=document.querySelector('#fero-current-model');feroViewer.addEventListener('load',()=>feroViewer.parentElement.classList.add('is-loaded'));document.querySelector('.fero-viewer-reset').addEventListener('click',()=>{const m=document.querySelector('#fero-current-model');m.cameraOrbit='35deg 65deg auto';m.fieldOfView='30deg';m.cameraTarget='auto auto auto';});</script></body>
 </html>
