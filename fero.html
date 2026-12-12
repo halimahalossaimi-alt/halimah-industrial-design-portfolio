@@ -274,6 +274,8 @@ html {scroll-padding-top:84px;}
 .fero-page .fero-journey-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
 .fero-page .fero-journey figure {margin:0;min-width:0;}.fero-page .fero-journey img {width:100%;height:auto;display:block;}
 .fero-page .fero-journey figcaption {padding-top:14px;}.fero-page .fero-journey figcaption b,.fero-page .fero-journey figcaption span {display:block;}
+.fero-page .fero-journey figcaption {text-transform:none;letter-spacing:normal;font-family:'Source Sans 3',sans-serif;}
+.fero-page .fero-viewer-reset:disabled {opacity:.45;cursor:default;background:transparent;color:#ff9e70;}
 .fero-page .fero-journey figcaption b {font:600 1rem 'IBM Plex Mono',monospace;color:#933d15;margin-bottom:8px;}
 .fero-page .fero-journey figcaption span {font-size:1.05rem;line-height:1.45;}
 .fero-page :is(.fero-insight-grid,.fero-mode-grid,.fero-process) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;background:transparent;border:0;}
@@ -307,6 +309,7 @@ html {scroll-padding-top:84px;}
 @media(max-width:950px){.fero-page :is(.fero-insight-grid,.fero-mode-grid,.fero-process){grid-template-columns:1fr;gap:0;}.fero-page #fero-feature-panel{grid-template-columns:1fr;}.fero-page .fero-cmf-controls{grid-template-columns:1fr;}.fero-page .fero-finish-stage{grid-column:1;grid-row:auto;}.fero-page .fero-cmf-controls>.eyebrow,.fero-page .fero-cmf-controls>.fero-swatches,.fero-page .fero-cmf-controls>p{grid-column:1;}}
 @media(max-width:760px){.fero-page .fero-hero{display:grid;grid-template-columns:minmax(0,1fr);padding:28px 20px;gap:24px;}.fero-page .fero-hero-viewer{grid-column:1;}.fero-page .fero-model-stage{height:300px;}.fero-page .fero-journey-steps{grid-template-columns:1fr;gap:28px;}.fero-page .fero-build-gallery{grid-template-columns:1fr;}.fero-page .fero-feature-tabs{gap:8px;}.fero-page .fero-feature-tabs button{flex:1 1 auto;}.fero-page .fero-index a{font-size:.75rem;padding:12px;}.fero-page .fero-project-meta div{grid-template-columns:70px minmax(0,1fr);}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}.fero-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+@media(max-width:760px){.fero-page .fero-section.shell,.fero-page .fero-section>.shell{display:block;}.fero-page .fero-number{margin-bottom:14px;}}
 
 </style><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
@@ -420,7 +423,7 @@ window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFr
 const dialog=document.createElement('dialog');dialog.className='fero-image-dialog';dialog.setAttribute('aria-label','Ferō image gallery');
 dialog.innerHTML='<div class="fero-dialog-bar"><div class="fero-dialog-nav"><button type="button" data-gallery="prev" aria-label="Previous image">←</button><button type="button" data-gallery="next" aria-label="Next image">→</button></div><span class="fero-dialog-counter" aria-live="polite"></span><button type="button" data-gallery="close">Close ×</button></div><img alt=""><p class="fero-dialog-caption"></p>';document.body.append(dialog);
 let gallery=[],index=0,trigger;
-function showImage(){const link=gallery[index],original=link.querySelector('img'),image=dialog.querySelector('img');image.src=link.href;image.alt=original.alt;dialog.querySelector('.fero-dialog-caption').textContent=link.closest('figure')?.querySelector('figcaption')?.textContent||original.alt;dialog.querySelector('.fero-dialog-counter').textContent=(index+1)+' / '+gallery.length;}
+function showImage(){const link=gallery[index],original=link.querySelector('img'),image=dialog.querySelector('img');image.src=link.href;image.alt=original.alt;const feature=link.closest('#fero-feature-panel');dialog.querySelector('.fero-dialog-caption').textContent=feature?feature.querySelector('h3').textContent+' '+feature.querySelector('.fero-feature-copy p').textContent:link.closest('figure')?.querySelector('figcaption')?.textContent||original.alt;dialog.querySelector('.fero-dialog-counter').textContent=(index+1)+' / '+gallery.length;}
 document.addEventListener('click',e=>{const link=e.target.closest('.fero-media-link');if(!link||!dialog.showModal||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=link;gallery=[...document.querySelectorAll('.fero-media-link')];index=gallery.indexOf(link);showImage();dialog.showModal();});
 function moveImage(step){index=(index+step+gallery.length)%gallery.length;showImage();}
 dialog.querySelector('[data-gallery="prev"]').addEventListener('click',()=>moveImage(-1));dialog.querySelector('[data-gallery="next"]').addEventListener('click',()=>moveImage(1));dialog.querySelector('[data-gallery="close"]').addEventListener('click',()=>dialog.close());
@@ -431,8 +434,12 @@ const finishes={claret:{name:'Claret',shell:'#733F46',accent:'#FF762F',label:'Ne
 let selectedFinish='claret';
 function linear(hex){return hex.slice(1).match(/../g).map(v=>{let c=parseInt(v,16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}).concat(1);}
 const viewers=[...document.querySelectorAll('model-viewer')];
+const resetButton=document.querySelector('.fero-viewer-reset');resetButton.disabled=true;
+const probe=document.createElement('canvas'),context=probe.getContext('webgl2');
+if(!context){document.querySelector('.fero-viewer-hint').textContent='Render preview · Interactive 3D is unavailable in this browser.';document.querySelector('.fero-finish-help').textContent='3D is unavailable in this browser. Compare the collection renders above.';}
+else context.getExtension('WEBGL_lose_context')?.loseContext();
 function applyFinish(viewer){if(!viewer.model)return;const f=finishes[selectedFinish];viewer.model.materials.forEach(m=>{if(m.name==='Claret')m.pbrMetallicRoughness.setBaseColorFactor(linear(f.shell));if(m.name==='Orange')m.pbrMetallicRoughness.setBaseColorFactor(linear(f.accent));});}
-viewers.forEach(viewer=>{viewer.addEventListener('load',()=>{viewer.parentElement.classList.add('is-loaded');applyFinish(viewer);});viewer.addEventListener('error',()=>{viewer.parentElement.classList.remove('is-loaded');});});
+viewers.forEach(viewer=>{viewer.addEventListener('load',()=>{viewer.parentElement.classList.add('is-loaded');applyFinish(viewer);if(viewer.id==='fero-current-model')resetButton.disabled=false;});viewer.addEventListener('error',()=>{viewer.parentElement.classList.remove('is-loaded');if(viewer.id==='fero-current-model'){resetButton.disabled=true;document.querySelector('.fero-viewer-hint').textContent='Render preview · Interactive 3D could not load.';}});});
 document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',()=>{selectedFinish=button.dataset.color;const f=finishes[selectedFinish];document.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelector('#fero-color-status').textContent=f.name+' · '+f.shell+' shell · '+f.label+' accent';viewers.forEach(applyFinish);const fallback=document.querySelector('.fero-finish-stage .fero-model-fallback');fallback.src='assets/fero-process/'+(selectedFinish==='claret'?'hero-claret':'color-collection')+'.webp?v=current-3';fallback.alt=selectedFinish==='claret'?'Ferō in Claret':'Ferō collection in Moss, Claret, and Dune; selected finish: '+f.name;}));
 document.querySelector('.fero-viewer-reset').addEventListener('click',()=>{const viewer=document.querySelector('#fero-current-model');viewer.cameraOrbit='35deg 65deg auto';viewer.fieldOfView='30deg';viewer.cameraTarget='auto auto auto';});
 })();
