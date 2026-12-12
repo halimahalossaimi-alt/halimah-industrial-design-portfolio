@@ -1,0 +1,138 @@
+.fero-page #process-book {
+  border-top: 1px solid #555753;
+}
+
+.fero-book-reader {
+  width: min(100%, 920px);
+  margin-top: 8px;
+  color: var(--book-cream);
+}
+
+.fero-book-controls,
+.fero-book-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.fero-book-controls {
+  margin-bottom: 12px;
+}
+
+.fero-book-controls[hidden] {
+  display: none;
+}
+
+.fero-book-controls button,
+.fero-book-controls select {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #999991;
+  border-radius: 3px;
+  background: var(--book-charcoal);
+  color: var(--book-cream);
+  font: inherit;
+}
+
+.fero-book-controls button,
+.fero-book-controls select {
+  cursor: pointer;
+}
+
+.fero-book-controls button[data-book-step="1"] {
+  border-color: var(--book-orange);
+  background: var(--book-orange);
+  color: #151718;
+  font-weight: 600;
+}
+
+.fero-book-controls button[aria-disabled="true"] {
+  border-color: #72736e;
+  background: transparent;
+  color: #b1afa8;
+  cursor: default;
+}
+
+.fero-book-controls button:not([aria-disabled="true"]):hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.fero-book-page-choice {
+  white-space: nowrap;
+}
+
+.fero-book-page-choice select {
+  margin-inline: 2px;
+}
+
+.fero-book-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 18 / 13;
+  overflow: hidden;
+  perspective: 1200px;
+  background: #202222;
+  box-shadow: 0 12px 30px #0005;
+  touch-action: pan-y pinch-zoom;
+}
+
+.fero-book-stage :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.fero-book-stage:focus-visible,
+.fero-book-controls select:focus-visible {
+  outline: 3px solid var(--book-orange);
+  outline-offset: 4px;
+}
+
+.fero-book-footer {
+  margin-top: 14px;
+}
+
+.fero-book-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: #ded9cf;
+}
+
+.fero-book-pdf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.fero-book-pdf-links a {
+  color: var(--book-cream);
+  text-underline-offset: 4px;
+}
+
+.fero-book-pdf-links a:hover {
+  color: var(--book-orange);
+}
+
+.fero-book-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 450px) {
+  .fero-book-controls {
+    gap: 8px;
+  }
+
+  .fero-book-controls button,
+  .fero-book-controls select {
+    padding-inline: 8px;
+  }
+}
