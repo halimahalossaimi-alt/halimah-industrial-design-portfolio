@@ -7,27 +7,52 @@
   <title>Halimah Alossaimi — Industrial Design Portfolio</title>
   <link rel="stylesheet" href="styles.css?v=clean-hero">
 <style>
+/* Homepage hero: independent columns keep the portrait clear of the heading. */
 .portrait-home .hero {
   --hero-gutter:max(32px,calc((100% - var(--max))/2));
-  --portrait-size:min(72vw,980px);
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  column-gap:clamp(32px,4vw,72px);
   width:100%; max-width:none; margin:0;
-  min-height:max(700px,88svh,var(--portrait-size));
-  padding:80px var(--hero-gutter);
-  align-items:flex-end; text-align:left; overflow:hidden;
+  min-height:0; padding:40px var(--hero-gutter) 0;
+  align-items:end; justify-content:normal; text-align:left; overflow:hidden;
   background:linear-gradient(rgba(62,111,112,.13),rgba(62,111,112,.13));
   background-blend-mode:multiply;
   border-bottom:1px solid rgba(16,18,15,.25);
 }
-.portrait-home .hero-title { position:relative; z-index:3; width:49%; max-width:650px; }
-.portrait-home .hero .hero-title .eyebrow { position:static; width:auto; margin:0 0 28px; text-align:left; }
-.portrait-home .hero h1 { position:relative; width:100%; max-width:none; font-size:clamp(3.5rem,7vw,7rem); }
-.portrait-home .particle-sphere { position:absolute; width:var(--portrait-size); max-width:none; left:var(--hero-gutter); right:auto; top:auto; bottom:calc(var(--portrait-size) * -.035); translate:none; opacity:1; filter:none; cursor:default; touch-action:pan-y; }
+.portrait-home .hero-title {
+  position:relative; z-index:3; grid-column:2; grid-row:1;
+  width:100%; max-width:650px; min-width:0; align-self:center;
+  margin:0; padding-block:40px;
+}
+.portrait-home .hero .hero-title .eyebrow {
+  position:static; width:auto; margin:0 0 24px; text-align:left;
+}
+.portrait-home .hero h1 {
+  position:relative; width:100%; max-width:none; margin:0;
+  font-size:clamp(3.25rem,6.3vw,6.75rem); line-height:.9;
+}
+.portrait-home .hero h1 span { display:block; white-space:nowrap; }
+.portrait-home .particle-sphere {
+  position:relative; grid-column:1; grid-row:1; width:100%; max-width:800px;
+  min-width:0; aspect-ratio:1; align-self:end; justify-self:start;
+  left:auto; right:auto; top:auto; bottom:auto; translate:none;
+  transform:translateY(5%); opacity:1; filter:none; cursor:default; touch-action:pan-y;
+}
 .portrait-home .particle-sphere canvas { touch-action:pan-y; }
-@media(max-width:780px) {
-  .portrait-home .hero { --hero-gutter:18px; min-height:0; padding-block:35px 55px; align-items:stretch; gap:28px; }
-  .portrait-home .hero-title { order:2; width:100%; max-width:100%; }
-  .portrait-home .hero h1 { font-size:clamp(3rem,13vw,6rem); }
-  .portrait-home .particle-sphere { position:relative; order:1; width:min(100%,680px); flex-shrink:0; align-self:center; left:auto; right:auto; top:auto; bottom:auto; translate:none; }
+@media(max-width:760px) {
+  .portrait-home .hero {
+    --hero-gutter:18px; grid-template-columns:minmax(0,1fr);
+    padding-block:24px 40px; gap:24px; align-items:start;
+  }
+  .portrait-home .particle-sphere {
+    grid-column:1; grid-row:1; width:min(100%,480px);
+    justify-self:center; align-self:start; transform:none;
+  }
+  .portrait-home .hero-title {
+    grid-column:1; grid-row:2; width:100%; max-width:100%; padding:0;
+  }
+  .portrait-home .hero h1 { font-size:clamp(2.5rem,12vw,5rem); }
+  .portrait-home .hero .hero-title .eyebrow { margin-bottom:20px; font-size:.65rem; }
 }
 
 .portrait-home .contact-section { width:100%; max-width:none; margin:0; padding:clamp(64px,8vw,110px) max(32px,calc((100% - var(--max))/2)); background:#202c2d; color:#f3f6ef; }
@@ -60,7 +85,7 @@
       </div>
       <div class="hero-title">
         <p class="eyebrow">Industrial Design · ASU · 2026</p>
-        <h1>Industrial Design Portfolio.</h1>
+        <h1><span>Industrial</span><span>Design</span><span>Portfolio.</span></h1>
       </div>
         </section>
 
