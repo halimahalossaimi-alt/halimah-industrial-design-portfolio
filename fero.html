@@ -256,6 +256,22 @@ html {scroll-padding-top:84px;}
 .fero-page .fero-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;padding-block:48px;align-items:center;}
 .fero-page .fero-hero-copy {min-width:0;}
 .fero-page .fero-hero-copy h1 {font-size:clamp(5rem,9vw,8rem);margin:12px 0 18px;line-height:1;}
+.fero-page .fero-hero-title {
+  position: relative;
+  isolation: isolate;
+}
+.fero-page .fero-hero-contours {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  width: min(80%, 28rem);
+  height: auto;
+  transform: translateY(-50%);
+  opacity: .8;
+  mask-image: linear-gradient(to right, transparent, #000 34%);
+  pointer-events: none;
+}
 .fero-page .fero-hero-description {font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.2;max-width:24ch;margin:0 0 14px;}
 .fero-page .fero-hero-copy .fero-lead {font-size:1.15rem;line-height:1.45;max-width:38ch;margin:0 0 24px;}
 .fero-page .fero-project-meta {margin:0 0 24px;display:grid;gap:10px;}
@@ -327,6 +343,36 @@ html {scroll-padding-top:84px;}
 .fero-page .fero-outcome-grid h4{font:600 1rem "IBM Plex Mono",monospace;color:#ffad85;margin:22px 0 10px}.fero-page .fero-outcome-grid p{margin:0;color:#f2eee6}
 @media(max-width:950px){.fero-page .fero-decision-grid{grid-template-columns:1fr;gap:8px}}
 @media(max-width:760px){.fero-page :is(.fero-comparison,.fero-evidence-grid,.fero-evidence-overview,.fero-outcome-grid){grid-template-columns:minmax(0,1fr)}.fero-page .fero-outcome{padding:18px}.fero-page .fero-decision-grid article{padding:18px 0}}
+
+.fero-page .fero-workshop-photos {
+  grid-column: 2;
+  min-width: 0;
+  margin-top: 26px;
+  scroll-margin-top: 80px;
+}
+.fero-page .fero-workshop-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 20px;
+  margin: 14px 0 0;
+}
+.fero-page .fero-workshop-grid img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.fero-page .fero-workshop-grid figcaption {
+  padding-top: 7px;
+}
+@media (max-width: 760px) {
+  .fero-page .fero-workshop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .fero-page .fero-workshop-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
   <link rel="stylesheet" href="fero-book.css?v=spread-1">
   <script type="module" src="fero-book.js?v=spread-1"></script>
@@ -344,7 +390,7 @@ html {scroll-padding-top:84px;}
   </header>
 
   <main>
-<section id="overview" class="fero-hero shell"><div class="fero-hero-copy"><p class="eyebrow">Industrial design · ASU MID · Fall 2026</p><h1>Ferō</h1><p class="fero-hero-description">A detachable cargo trailer for student scooter commuters.</p><p class="fero-lead">Carry more on the ride. Keep it with you on foot.</p><dl class="fero-project-meta"><div><dt>My role</dt><dd>Research, product design, CAD & prototyping</dd></div><div><dt>Project</dt><dd>Individual studio project · Fall 2026</dd></div><div><dt>Outcome</dt><dd>Detailed CAD & a painted physical prototype</dd></div></dl><a class="fero-primary-link" href="#user-journey">See how it works ↓</a></div><div class="fero-hero-viewer"><div class="fero-model-stage"><img class="fero-model-fallback" src="assets/fero-process/hero-claret.webp?v=current-3" alt="Ferō in Claret with graphite base" width="2048" height="1152"><model-viewer id="fero-current-model" src="assets/fero-current.glb?v=current-1" poster="assets/fero-process/hero-claret.webp?v=current-3" camera-controls touch-action="pan-y" camera-orbit="35deg 65deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1.15" environment-image="neutral" interaction-prompt="auto" alt="Interactive Ferō cargo trailer in Claret. Drag to rotate and pinch to zoom."></model-viewer></div><p class="fero-viewer-hint">Explore Ferō in 3D · Drag to rotate · Pinch to zoom</p><button class="fero-viewer-reset" type="button">Reset view ↗</button></div></section>
+<section id="overview" class="fero-hero shell"><div class="fero-hero-copy"><p class="eyebrow">Industrial design · ASU MID · Fall 2026</p><h1 class="fero-hero-title">Ferō<img class="fero-hero-contours" src="assets/fero-process/hero-contours.webp" width="2048" height="768" alt="" decoding="async"></h1><p class="fero-hero-description">A detachable cargo trailer for student scooter commuters.</p><p class="fero-lead">Carry more on the ride. Keep it with you on foot.</p><dl class="fero-project-meta"><div><dt>My role</dt><dd>Research, product design, CAD & prototyping</dd></div><div><dt>Project</dt><dd>Individual studio project · Fall 2026</dd></div><div><dt>Outcome</dt><dd>Detailed CAD & a painted physical prototype</dd></div></dl><a class="fero-primary-link" href="#user-journey">See how it works ↓</a></div><div class="fero-hero-viewer"><div class="fero-model-stage"><img class="fero-model-fallback" src="assets/fero-process/hero-claret.webp?v=current-3" alt="Ferō in Claret with graphite base" width="2048" height="1152"><model-viewer id="fero-current-model" src="assets/fero-current.glb?v=current-1" poster="assets/fero-process/hero-claret.webp?v=current-3" camera-controls touch-action="pan-y" camera-orbit="35deg 65deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1.15" environment-image="neutral" interaction-prompt="auto" alt="Interactive Ferō cargo trailer in Claret. Drag to rotate and pinch to zoom."></model-viewer></div><p class="fero-viewer-hint">Explore Ferō in 3D · Drag to rotate · Pinch to zoom</p><button class="fero-viewer-reset" type="button">Reset view ↗</button></div></section>
 <nav class="fero-index shell" aria-label="Ferō case study"><a href="#overview">01 Overview</a><a href="#research">02 Research</a><a href="#direction">03 Development</a><a href="#fabrication">04 Prototype</a><a href="#system">05 Details</a><a href="#reflection">06 Reflection</a><a href="#process-book">07 Process book</a></nav>
 
 <section id="brief" class="fero-section shell">
@@ -383,7 +429,67 @@ html {scroll-padding-top:84px;}
 <p class="fero-section-intro">Working with the parts revealed things the screen could not. I labeled and aligned the printed shell sections, tested joining methods, built the flexible cover, and finished the prototype in burgundy.</p>
 <div class="fero-gallery fero-build-gallery fero-evidence-overview"><figure><a class="fero-media-link" href="assets/fero-process/painted-prototype.webp?v=current-3" aria-label="Enlarge: Assembled painted burgundy Ferō prototype in the workshop"><img src="assets/fero-process/painted-prototype.webp?v=current-3" alt="Assembled painted burgundy Ferō prototype in the workshop" loading="lazy" decoding="async" width="1536" height="1152"></a><figcaption><b>Assembled, painted prototype.</b> Sanding, masking, and painting brought the Claret shell and dark base together. This is the physical outcome of the studio project.</figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/print-sections.webp?v=current-3" aria-label="Enlarge: Labeled white printed Ferō shell sections on the workshop bench"><img src="assets/fero-process/print-sections.webp?v=current-3" alt="Labeled white printed Ferō shell sections on the workshop bench" loading="lazy" decoding="async" width="1536" height="1152"></a><figcaption><b>Panel alignment.</b> I labeled the printed sections and laid them out before joining them so I could check where the curved edges met.</figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/prototype-scooter.webp?v=current-3" aria-label="Enlarge: Physical Ferō prototype attached behind an electric scooter"><img src="assets/fero-process/prototype-scooter.webp?v=current-3" alt="Physical Ferō prototype attached behind an electric scooter" loading="lazy" decoding="async" width="1536" height="1152"></a><figcaption><b>Attachment study.</b> The assembled prototype is shown connected at the scooter’s rear wheel. This records fit and assembly; it does not establish riding performance.</figcaption></figure></div>
 
-<div class="fero-build-evidence"><h3>What the physical parts revealed.</h3><div class="fero-evidence-grid"><figure><a class="fero-media-link" href="assets/fero-process/joining-trial.webp?v=evidence-1" aria-label="Enlarge: Epoxy and reinforcement trial on a printed Ferō shell seam"><img src="assets/fero-process/joining-trial.webp?v=evidence-1" alt="Epoxy and reinforcement trial on a printed Ferō shell seam" loading="lazy" decoding="async" width="1536" height="1152"></a><figcaption><b>Joining the shell</b><p><strong>I tried:</strong> epoxy with reinforcement across the printed sections.</p><p><strong>I observed:</strong> the epoxy did not hold, so I removed the reinforcement and joined the seams with a plastic welder.</p><p><strong>Next:</strong> check the repaired seams and their strength before a full-size build.</p></figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/cover-backing.webp?v=evidence-1" aria-label="Enlarge: Printed Ferō cover slats and fabric laid out on the workbench"><img src="assets/fero-process/cover-backing.webp?v=evidence-1" alt="Printed Ferō cover slats and fabric laid out on the workbench" loading="lazy" decoding="async" width="1536" height="1152"></a><figcaption><b>Building a flexible cover</b><p><strong>I tried:</strong> narrow printed slats on a shared fabric backing.</p><p><strong>I observed:</strong> the backing let the slats flex together during assembly.</p><p><strong>Next:</strong> test travel through the guide, friction, and repeated opening.</p></figcaption></figure></div><div class="fero-handle-lesson"><p class="eyebrow">Another lesson / Handle clearance</p><h3>The printed handle jammed immediately.</h3><p>Trying to slide the printed parts together showed me that I needed short clearance samples before committing to a full handle. I revised the CAD to a centered rectangular arm inside a sleeve. That revision still needs a new fit test.</p><a href="#development">See the mechanism development ↑</a></div></div></section>
+<div class="fero-build-evidence"><h3>What the physical parts revealed.</h3><div class="fero-evidence-grid"><figure><a class="fero-media-link" href="assets/fero-process/joining-trial.webp?v=evidence-1" aria-label="Enlarge: Epoxy and reinforcement trial on a printed Ferō shell seam"><img src="assets/fero-process/joining-trial.webp?v=evidence-1" alt="Epoxy and reinforcement trial on a printed Ferō shell seam" loading="lazy" decoding="async" width="1536" height="1152"></a><figcaption><b>Joining the shell</b><p><strong>I tried:</strong> epoxy with reinforcement across the printed sections.</p><p><strong>I observed:</strong> the epoxy did not hold, so I removed the reinforcement and joined the seams with a plastic welder.</p><p><strong>Next:</strong> check the repaired seams and their strength before a full-size build.</p></figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/cover-backing.webp?v=evidence-1" aria-label="Enlarge: Printed Ferō cover slats and fabric laid out on the workbench"><img src="assets/fero-process/cover-backing.webp?v=evidence-1" alt="Printed Ferō cover slats and fabric laid out on the workbench" loading="lazy" decoding="async" width="1536" height="1152"></a><figcaption><b>Building a flexible cover</b><p><strong>I tried:</strong> narrow printed slats on a shared fabric backing.</p><p><strong>I observed:</strong> the backing let the slats flex together during assembly.</p><p><strong>Next:</strong> test travel through the guide, friction, and repeated opening.</p></figcaption></figure></div><div class="fero-handle-lesson"><p class="eyebrow">Another lesson / Handle clearance</p><h3>The printed handle jammed immediately.</h3><p>Trying to slide the printed parts together showed me that I needed short clearance samples before committing to a full handle. I revised the CAD to a centered rectangular arm inside a sleeve. That revision still needs a new fit test.</p><a href="#development">See the mechanism development ↑</a></div></div>
+<section id="process-photos" class="fero-workshop-photos" aria-labelledby="fero-workshop-title">
+  <h3 id="fero-workshop-title">In the workshop.</h3>
+  <div class="fero-gallery fero-workshop-grid">
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/unpainted-fit-model.webp" aria-label="Enlarge: Checking the unpainted model">
+        <img src="assets/fero-process/workshop/unpainted-fit-model.webp" width="1440" height="1080" alt="White printed Ferō test model with the cover off, a perforated wheel, and a deployed kickstand" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Checking the unpainted model</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/panel-assembly.webp" aria-label="Enlarge: Assembling the printed shell">
+        <img src="assets/fero-process/workshop/panel-assembly.webp" width="1080" height="1440" alt="Designer aligning white printed Ferō shell panels at a workshop bench" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Assembling the printed shell</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/panel-fit.webp" aria-label="Enlarge: Checking the panel fit by hand">
+        <img src="assets/fero-process/workshop/panel-fit.webp" width="1080" height="1440" alt="A hand pressing two white shell sections together to check their alignment" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Checking the panel fit by hand</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/cutting-reinforcement.webp" aria-label="Enlarge: Cutting reinforcement for the seam trial">
+        <img src="assets/fero-process/workshop/cutting-reinforcement.webp" width="1440" height="1080" alt="Woven reinforcement cut into strips beside scissors on the workbench" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Cutting reinforcement for the seam trial</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/joined-shell-interior.webp" aria-label="Enlarge: Joining the shell from the inside">
+        <img src="assets/fero-process/workshop/joined-shell-interior.webp" width="1440" height="1080" alt="Inside the assembled Ferō shell, small metal staples bridge the printed panel seams" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Joining the shell from the inside</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/slat-assembly.webp" aria-label="Enlarge: Assembling the fabric-backed cover">
+        <img src="assets/fero-process/workshop/slat-assembly.webp" width="1080" height="1440" alt="White printed cover slats aligned side by side on fabric at the workbench" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Assembling the fabric-backed cover</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/prototype-parts-layout.webp" aria-label="Enlarge: Laying out the prototype parts">
+        <img src="assets/fero-process/workshop/prototype-parts-layout.webp" width="1440" height="1080" alt="Printed shell pieces, wheels, hardware, and the slatted cover laid out before assembly" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Laying out the prototype parts</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/caliper-fit-check.webp" aria-label="Enlarge: Checking a printed part with calipers">
+        <img src="assets/fero-process/workshop/caliper-fit-check.webp" width="1080" height="1440" alt="Digital calipers measuring the gap between two white printed surfaces" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Checking a printed part with calipers</figcaption>
+    </figure>
+    <figure>
+      <a class="fero-media-link" href="assets/fero-process/workshop/surface-preparation.webp" aria-label="Enlarge: Sanding the shell before paint">
+        <img src="assets/fero-process/workshop/surface-preparation.webp" width="1440" height="1080" alt="The gray Ferō shell on a workbench beside sanding tools and filler" loading="lazy" decoding="async">
+      </a>
+      <figcaption>Sanding the shell before paint</figcaption>
+    </figure>
+  </div>
+</section>
+</section>
 
 <section id="system" class="fero-section shell"><div class="fero-number">05</div><div><p class="eyebrow">Product details</p><h2>Explore the details.</h2></div><div class="fero-feature-explorer"><p class="fero-feature-intro">Choose a feature to see how it fits into the trip.</p><div class="fero-feature-tabs" role="tablist" aria-label="Ferō product features"><button type="button" role="tab" id="feature-tab-cover" data-feature="cover" aria-controls="fero-feature-panel" aria-selected="true" tabindex="0">Sliding cover</button><button type="button" role="tab" id="feature-tab-handle" data-feature="handle" aria-controls="fero-feature-panel" aria-selected="false" tabindex="-1">Pull handle</button><button type="button" role="tab" id="feature-tab-hitch" data-feature="hitch" aria-controls="fero-feature-panel" aria-selected="false" tabindex="-1">Scooter connection</button><button type="button" role="tab" id="feature-tab-storage" data-feature="storage" aria-controls="fero-feature-panel" aria-selected="false" tabindex="-1">Interior dividers</button><button type="button" role="tab" id="feature-tab-visibility" data-feature="visibility" aria-controls="fero-feature-panel" aria-selected="false" tabindex="-1">Hooks & lights</button></div><div id="fero-feature-panel" role="tabpanel" tabindex="0" aria-labelledby="feature-tab-cover"><figure><a class="fero-media-link" href="assets/fero-process/cover-detail.webp?v=current-3" aria-label="Enlarge: Sliding cover"><img src="assets/fero-process/cover-detail.webp?v=current-3" alt="Sliding cover" loading="lazy" decoding="async" width="2048" height="1152"></a><figcaption>Select the image for a closer look.</figcaption></figure><div class="fero-feature-copy"><h3>Access without a swinging lid.</h3><p>Narrow slats follow a top guide to open the cargo area. A recessed pull keeps the surface clean.</p><p class="fero-feature-note">I explored hinged and folding covers before choosing the roll-top approach. Smooth travel, bending, and stops remain part of the next iteration.</p></div></div><details class="fero-production-note"><summary>Proposed production materials</summary><p>The production proposal explores an impact-modified polypropylene shell, an aluminum frame, and aluminum and steel handle and hitch components. These are material directions to investigate, rather than a validated production specification.</p></details></div></section>
 
@@ -463,7 +569,7 @@ const dialog=document.createElement('dialog');dialog.className='fero-image-dialo
 dialog.innerHTML='<div class="fero-dialog-bar"><div class="fero-dialog-nav"><button type="button" data-gallery="prev" aria-label="Previous image">←</button><button type="button" data-gallery="next" aria-label="Next image">→</button></div><span class="fero-dialog-counter" aria-live="polite"></span><button type="button" data-gallery="close">Close ×</button></div><img alt=""><p class="fero-dialog-caption"></p>';document.body.append(dialog);
 let gallery=[],index=0,trigger;
 function showImage(){const link=gallery[index],original=link.querySelector('img'),image=dialog.querySelector('img');image.src=link.href;image.alt=original.alt;const feature=link.closest('#fero-feature-panel');dialog.querySelector('.fero-dialog-caption').textContent=feature?feature.querySelector('h3').textContent+' '+feature.querySelector('.fero-feature-copy p').textContent:link.closest('figure')?.querySelector('figcaption')?.textContent||original.alt;dialog.querySelector('.fero-dialog-counter').textContent=(index+1)+' / '+gallery.length;}
-document.addEventListener('click',e=>{const link=e.target.closest('.fero-media-link');if(!link||!dialog.showModal||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=link;gallery=[...document.querySelectorAll('.fero-media-link')];index=gallery.indexOf(link);showImage();dialog.showModal();});
+document.addEventListener('click',e=>{const link=e.target.closest('.fero-media-link');if(!link||!dialog.showModal||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=link;const workshop=link.closest('.fero-workshop-grid');gallery=[...(workshop?workshop.querySelectorAll('.fero-media-link'):document.querySelectorAll('.fero-media-link:not(.fero-workshop-grid .fero-media-link)'))];index=gallery.indexOf(link);showImage();dialog.showModal();});
 function moveImage(step){index=(index+step+gallery.length)%gallery.length;showImage();}
 dialog.querySelector('[data-gallery="prev"]').addEventListener('click',()=>moveImage(-1));dialog.querySelector('[data-gallery="next"]').addEventListener('click',()=>moveImage(1));dialog.querySelector('[data-gallery="close"]').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();moveImage(-1);}if(e.key==='ArrowRight'){e.preventDefault();moveImage(1);}});dialog.addEventListener('close',()=>trigger?.focus());
