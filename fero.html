@@ -215,6 +215,34 @@ body.fero-page .fero-image-dialog { background:var(--book-paper); color:var(--bo
 body.fero-page .fero-image-dialog::backdrop { background:rgba(37,40,40,.88); }
 body.fero-page .fero-image-dialog button { background:var(--book-charcoal); color:var(--book-orange); font-family:"IBM Plex Mono",monospace; }
 
+
+/* Process book photography and updated project record. */
+.fero-page .fero-hero-render { grid-column:2; grid-row:1/4; display:block; width:100%; align-self:center; background:#d5d5d3; }
+.fero-page .fero-hero-render img { width:100%; height:auto; display:block; }
+.fero-page .fero-section-intro,.fero-page .fero-source-note,.fero-page .fero-color-copy,.fero-page .fero-cmf-controls { grid-column:2; }
+.fero-page .fero-section-intro { max-width:68ch; margin:0 0 28px; }
+.fero-page .fero-source-note { margin:22px 0 0; color:#484c48; font-size:.95rem!important; }
+.fero-page .fero-dark .fero-section-intro,.fero-page .fero-dark .fero-source-note { color:#f2eee6; }
+.fero-page .fero-gallery { grid-column:2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin:32px 0; }
+.fero-page .fero-gallery-one { grid-template-columns:minmax(0,1fr); max-width:900px; width:100%; }
+.fero-page .fero-gallery figure { min-width:0; margin:0; background:transparent; }
+.fero-page .fero-gallery img { width:100%; height:auto; display:block; }
+.fero-page .fero-media-link { cursor:zoom-in; display:block; }
+.fero-page .fero-gallery figcaption { font:400 1rem/1.45 "Source Sans 3",sans-serif; text-transform:none; letter-spacing:0; padding-top:12px; }
+.fero-page #direction figcaption { color:#f2eee6; }
+.fero-page .fero-gallery a:hover img { outline:2px solid #ff762f; outline-offset:3px; }
+.fero-page .fero-system-grid { margin-top:16px; }
+.fero-page .fero-cmf-controls { padding:28px; background:#f2eee6; border:1px solid #d1cbbe; }
+.fero-page .fero-reflection-text+.fero-reflection-text { margin-top:22px; }
+@media(max-width:780px) {
+ .fero-page .fero-hero-render { grid-column:auto; grid-row:auto; }
+ .fero-page .fero-gallery { grid-template-columns:1fr; gap:24px; }
+}
+
+
+.fero-page .fero-cad-reference { grid-column:2; margin-top:28px; padding:24px; border:1px solid #d1cbbe; }
+.fero-page .fero-cad-reference summary { cursor:pointer; font-family:"IBM Plex Mono",monospace; color:#933d15; }
+.fero-page .fero-cad-reference model-viewer { display:block; width:100%; height:420px; background:#f2eee6; --poster-color:transparent; }
 </style><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
 <body class="fero-page">
@@ -230,122 +258,105 @@ body.fero-page .fero-image-dialog button { background:var(--book-charcoal); colo
   </header>
 
   <main>
-    <section class="fero-hero shell">
-      <p class="eyebrow">Industrial design · Product development · 2026</p>
-      <h1>Ferō</h1>
-      <p class="fero-lead">I designed Ferō to make it easier for students to carry more on their daily scooter commute. The two-wheel trailer carries books, a laptop, and other gear behind the scooter. When the ride ends, students can detach it and roll everything inside.</p>
+<section class="fero-hero shell">
+<p class="eyebrow">Industrial design · ASU MID · Fall 2026</p><h1>Ferō</h1>
+<p class="fero-lead">Ride. Detach. Roll.<br>I designed Ferō to help students carry more on their scooter commute, then keep their belongings with them on foot. The project grew from rider interviews into a detailed CAD model and an assembled, painted prototype.</p>
+<a class="fero-hero-render fero-media-link" href="assets/fero-process/hero-claret.webp" aria-label="Enlarge Ferō in Claret"><img src="assets/fero-process/hero-claret.webp" alt="Current Ferō render with a Claret shell, graphite base, sliding cover, and two-wheel layout." fetchpriority="high"></a>
+</section>
+<nav class="fero-index shell" aria-label="Ferō process sections"><a href="#brief">01 Brief</a><a href="#research">02 Research</a><a href="#direction">03 Explore</a><a href="#development">04 Develop</a><a href="#fabrication">05 Build</a><a href="#system">06 Features</a><a href="#colors">07 Colors</a><a href="#reflection">08 Reflection</a></nav>
 
-      <model-viewer class="fero-hero-model" id="fero-3d" src="assets/fero-final.glb" alt="Interactive 3D Ferō cargo trailer. Drag to rotate and scroll to zoom." camera-controls touch-action="pan-y" shadow-intensity="0.5" camera-orbit="35deg 70deg auto"></model-viewer>
-    </section>
+<section id="brief" class="fero-section shell">
+<div class="fero-number">01</div><div><p class="eyebrow">Context & opportunity</p><h2>Make everyday carrying easier.</h2></div>
+<div class="fero-two"><div><p>I ride an electric scooter to campus. A backpack worked most days, but a heavier load or a bulky studio project made the same trip harder.</p><p>I kept asking what would happen to my things after I parked. That led me to a compact trailer I could detach and roll with me, without repacking.</p></div><ul class="fero-list"><li><b>Brief</b> Carry more by scooter and keep rolling on foot.</li><li><b>Load</b> Books, a laptop, water, and project work.</li><li><b>Outcome</b> Detailed CAD and a physical prototype.</li><li><b>Tools</b> SolidWorks, KeyShot, sketching, and fabrication.</li></ul></div>
+<div id="user-journey" class="fero-gallery fero-gallery-one"><figure><a class="fero-media-link" href="assets/fero-process/walk-mode.webp" aria-label="Enlarge: Ferō being pulled by a human figure in walk mode"><img src="assets/fero-process/walk-mode.webp" alt="Ferō being pulled by a human figure in walk mode" loading="lazy" decoding="async"></a><figcaption>Walk mode study. After parking the scooter, the rider can detach Ferō and pull it on its own wheels.</figcaption></figure></div>
+</section>
 
-    <nav class="fero-index shell" aria-label="Ferō process sections">
-      <a href="#brief">01 Brief</a><a href="#research">02 Criteria</a><a href="#direction">03 Direction</a><a href="#development">04 Development</a><a href="#system">05 System</a><a href="#colors">06 Colors</a><a href="#reflection">07 Reflection</a>
-    </nav>
+<section id="research" class="fero-section fero-dark"><div class="shell">
+<div class="fero-number">02</div><div><p class="eyebrow">Primary research · Five student riders</p><h2>When the load changes.</h2></div>
+<p class="fero-section-intro">I interviewed five students who ride or used to ride scooters. We talked about when a backpack works, what gets uncomfortable, and what happens after parking.</p>
+<div class="fero-insight-grid">
+<details class="fero-explore" open><summary><span>Everyday load</span><h3>A backpack can work</h3></summary><p>John and Mohammed described an ordinary backpack as manageable for a typical ride. I focused on the trips when that load changes.</p></details>
+<details class="fero-explore"><summary><span>Weight & heat</span><h3>Shoulder strain</h3></summary><p>Supra and Manish felt the weight on their shoulders. Abhishek said wearing the bag in front felt hotter. These conversations pushed me to explore moving the load off the body.</p></details>
+<details class="fero-explore"><summary><span>Bulky items</span><h3>A different kind of trip</h3></summary><p>Mohammed said he would drive with a larger load. Groceries and bulky project models brought different packing needs, making extra capacity and the transition to walking central to the brief.</p></details>
+</div><p class="fero-source-note">Project record: September 2026 rider interviews and the P04 concept deck. These are interview findings, rather than results from a full-size riding test.</p>
+</div></section>
 
-    <section id="brief" class="fero-section shell">
-      <div class="fero-number">01</div><div><p class="eyebrow">The brief</p><h2>Where does a model go on a scooter?</h2></div>
-      <div class="fero-two"><div><p>I commute by scooter, and there’s only so much I can fit in a backpack. Once I pack my laptop and books, there’s little room for anything bulky.</p><p>I wanted the same container to work all the way to my desk. That made detaching, pulling, and opening the trailer just as important as towing it.</p></div><ul class="fero-list"><li><b>Use</b> books, laptop, small models, and daily essentials</li><li><b>Context</b> scooter commute and walk mode</li><li><b>Priority</b> balance, quick access, protection, and clear operation</li><li><b>Build</b> lightweight chassis with 3D-printable exterior panels</li></ul></div>
-      <figure id="user-journey" style="grid-column:1/-1;margin:clamp(2rem,5vw,4rem) 0 0">
-        <a class="fero-zoom" href="assets/fero-user-journey.svg" aria-label="View the full-size Ferō user journey sketch"><img src="assets/fero-user-journey.svg" width="1600" height="589" loading="lazy" style="display:block;width:100%;height:auto" alt="Four sketched figures show Ferō being pulled by hand, towed behind a scooter, detached at the rear wheel, and unloaded."></a>
-        <figcaption><strong>User journey. Select the sketch to enlarge.</strong> Students can tow their gear on the ride, then detach Ferō and roll it indoors without repacking.</figcaption>
-      </figure>
-    </section>
+<section id="direction" class="fero-section shell">
+<div class="fero-number">03</div><div><p class="eyebrow">Concept & form exploration</p><h2>From a towable pack to Ferō.</h2></div>
+<div class="fero-mode-grid">
+<details class="fero-explore" open><summary><span>Early exploration</span><h3>Nine ways to carry more</h3></summary><p>I explored scooter modifications, detachable storage, autonomous followers, and a towable transformer pack. I compared comfort, capacity, use on foot, and what each idea would take to build.</p></details>
+<details class="fero-explore"><summary><span>Midterm</span><h3>Three directions</h3></summary><p>I took a rolling cargo wheel, an autonomous follower, and a towable transformer pack forward. The towable idea made me wonder whether the cargo could stay on its wheels for the whole trip.</p></details>
+<details class="fero-explore"><summary><span>Chosen direction</span><h3>Keep it rolling</h3></summary><p>I chose a compact rigid trailer with two wheels, a pull handle, a detachable hitch, and a cover that opens without swinging up. I shortened the body from an early 870 mm length toward a 700 mm target.</p></details>
+</div>
+<div class="fero-gallery fero-gallery-one"><figure><a class="fero-media-link" href="assets/fero-process/sketches.webp" aria-label="Enlarge: Original Ferō sketches exploring body shapes, cargo access, and towing"><img src="assets/fero-process/sketches.webp" alt="Original Ferō sketches exploring body shapes, cargo access, and towing" loading="lazy" decoding="async"></a><figcaption>Sketch exploration. I studied the form alongside the cover, storage, handle, and hitch.</figcaption></figure></div>
+</section>
 
-    <section id="research" class="fero-section fero-dark">
-      <div class="shell"><div class="fero-number">02</div><div><p class="eyebrow">Design criteria</p><h2>What does the rider need at each stop?</h2></div>
-      <div class="fero-insight-grid"><details class="fero-explore" open><summary><span>01</span><h3>Hands stay free</h3></summary><p>A rider should not have to carry a bag while steering, braking, or walking the scooter.</p></details><details class="fero-explore"><summary><span>02</span><h3>Access should be quick</h3></summary><p>The opening needs to work during a short stop, while keeping contents protected during movement.</p></details><details class="fero-explore"><summary><span>03</span><h3>The connection must feel secure</h3></summary><p>The rider needs to know when the hitch is locked. I specified a click-in coupler with a separate backup attachment.</p></details></div></div>
-    </section>
+<section id="development" class="fero-section fero-paper"><div class="shell">
+<div class="fero-number">04</div><div><p class="eyebrow">CAD & mechanism development</p><h2>How the parts fit and move.</h2></div>
+<div class="fero-process">
+<details class="fero-explore" open><summary><span>Cover</span><h3>Side-sliding slats</h3></summary><p>I compared hinged, folding, and sliding covers. Inspired by roll-top breadboxes, I chose narrow slats that follow a guide, keeping the opening low. Sliding force, bending, and stops still need further checks.</p></details>
+<details class="fero-explore"><summary><span>Pull handle</span><h3>One arm inside a sleeve</h3></summary><p>The printed telescoping handle jammed as soon as I tried to fit the parts together. I revised the CAD to a centered rectangular arm inside a sleeve, with 120 mm travel and 60 mm overlap at full extension. The grip stows beneath the sliding-door track.</p></details>
+<details class="fero-explore"><summary><span>Scooter connection</span><h3>An evolving hitch</h3></summary><p>I explored a U-shaped folding hitch, then an offset carabiner-style hook with a gate at the axle. The full-size connection still needs checks for locking, range of motion, load, and fit on different scooters.</p></details>
+</div>
+<div class="fero-specs"><div><b>700 mm</b><span>Target length</span></div><div><b>340 mm</b><span>Target width</span></div><div><b>300 mm</b><span>Target height</span></div><div><b>2</b><span>Wheels · ride & walk</span></div></div>
+<p class="fero-source-note">Dimensions are full-size design targets. Overall dimensions, including projecting parts, still need checking against the current CAD.</p>
+<div class="fero-gallery"><figure><a class="fero-media-link" href="assets/fero-process/interior-empty.webp" aria-label="Enlarge: Empty Ferō interior with adjustable dividers"><img src="assets/fero-process/interior-empty.webp" alt="Empty Ferō interior with adjustable dividers" loading="lazy" decoding="async"></a><figcaption>Empty interior. Removable dividers let the packing space change with the load.</figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/interior-packed.webp" aria-label="Enlarge: Example Ferō load with laptop, books, and smaller essentials"><img src="assets/fero-process/interior-packed.webp" alt="Example Ferō load with laptop, books, and smaller essentials" loading="lazy" decoding="async"></a><figcaption>Example school load. One divider comes out for a 13-inch laptop and books; the other separates the bottle and smaller items. Actual fit and cover clearance still need checking.</figcaption></figure></div>
+<details class="fero-cad-reference"><summary>Explore an earlier CAD study in 3D</summary><p>This earlier model records the shell development. The photos and renders above show the updated project documented in the process book.</p><model-viewer src="assets/fero-final.glb" loading="lazy" camera-controls touch-action="pan-y" camera-orbit="35deg 70deg auto" alt="Earlier Ferō CAD study. Drag to rotate." shadow-intensity=".5"></model-viewer></details>
+</div></section>
 
-    <section id="direction" class="fero-section shell">
-      <div class="fero-number">03</div><div><p class="eyebrow">Design direction</p><h2>Carry more. Keep it organized.</h2></div>
-      <div class="fero-mode-grid"><details class="fero-explore" open><summary><span>01 / Commute</span><h3>Closed and protected</h3></summary><p>A streamlined shell keeps the load contained while the rider moves through the city.</p></details><details class="fero-explore"><summary><span>02 / Access</span><h3>Slide open</h3></summary><p>A side sliding roll-top opens the cargo area without requiring a large lid swing or extra clearance.</p></details><details class="fero-explore"><summary><span>03 / Organization</span><h3>Adjust the space to the load</h3></summary><p>Two removable dividers let students organize books, a laptop, and everyday essentials, or make room for larger items.</p></details></div>
-      <div class="fero-specs"><div><b>700 mm</b><span>overall length</span></div><div><b>340 mm</b><span>overall width</span></div><div><b>300 mm</b><span>overall height</span></div><div><b>85 mm</b><span>ground clearance</span></div></div>
-    </section>
+<section id="fabrication" class="fero-section shell">
+<div class="fero-number">05</div><div><p class="eyebrow">Fabrication & physical learning</p><h2>What the build taught me.</h2></div>
+<p class="fero-section-intro">Working with the parts revealed things the screen could not. I labeled and aligned the printed shell sections, tested joining methods, built the flexible cover, and finished the prototype in burgundy.</p>
+<div class="fero-gallery"><figure><a class="fero-media-link" href="assets/fero-process/print-sections.webp" aria-label="Enlarge: Labeled white printed Ferō shell sections on the workshop bench"><img src="assets/fero-process/print-sections.webp" alt="Labeled white printed Ferō shell sections on the workshop bench" loading="lazy" decoding="async"></a><figcaption>Preparing the shell. Labeling and laying out the sections helped me align the curved edges.</figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/cover-backing.webp" aria-label="Enlarge: Sliding cover slats assembled with flexible fabric backing"><img src="assets/fero-process/cover-backing.webp" alt="Sliding cover slats assembled with flexible fabric backing" loading="lazy" decoding="async"></a><figcaption>Building the cover. Fabric backing lets the slats bend together; smooth travel in the guide still needs testing.</figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/painted-prototype.webp" aria-label="Enlarge: Assembled painted burgundy Ferō prototype in the workshop"><img src="assets/fero-process/painted-prototype.webp" alt="Assembled painted burgundy Ferō prototype in the workshop" loading="lazy" decoding="async"></a><figcaption>Finishing the prototype. I sanded the shell, masked the lower section, and applied the burgundy finish.</figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/prototype-scooter.webp" aria-label="Enlarge: Physical Ferō prototype attached behind an electric scooter"><img src="assets/fero-process/prototype-scooter.webp" alt="Physical Ferō prototype attached behind an electric scooter" loading="lazy" decoding="async"></a><figcaption>Prototype connected at the scooter’s rear wheel. This documents assembly and attachment, not validated riding performance.</figcaption></figure></div>
+<div class="fero-development-note"><b>A material lesson</b><p>The epoxy did not hold. I removed the reinforcement and joined the shell seams with a plastic welder. Handling the mockup also let me check the wheel opening, parked stance, and visible panel seams.</p></div>
+</section>
 
-    <section id="development" class="fero-section fero-paper">
-      <div class="shell"><div class="fero-number">04</div><div><p class="eyebrow">Form development</p><h2>Why I chose a sliding lid</h2></div>
-      <div class="fero-process"><details class="fero-explore"><summary><span>01</span><h3>Hinged lid</h3></summary><p>My first lid swung up on a rear hinge. Opening it meant leaving space behind the trailer every time I parked.</p></details><details class="fero-explore"><summary><span>02</span><h3>Two-panel lid</h3></summary><p>Splitting the lid let me fold it back in sections, but introduced another joint across the top.</p></details><details class="fero-explore" open><summary><span>03</span><h3>Sliding roll-top</h3></summary><p>I chose slats that slide sideways in a guide. I can reach inside without swinging a panel into the space where I’m standing.</p></details></div>
-      <div class="fero-development-note"><b>Key revision</b><p>I shortened the body from 870 to 700 mm and gave the nose and tail a similar curve. The upper shell pulls inward while the lower body continues across the full width.</p></div></div>
-    </section>
+<section id="system" class="fero-section shell">
+<div class="fero-number">06</div><div><p class="eyebrow">Current design · Cargo & visibility</p><h2>Details for the whole trip.</h2></div>
+<div class="fero-gallery"><figure><a class="fero-media-link" href="assets/fero-process/cargo-hooks.webp" aria-label="Enlarge: Claret Ferō side view showing cargo-net hook positions"><img src="assets/fero-process/cargo-hooks.webp" alt="Claret Ferō side view showing cargo-net hook positions" loading="lazy" decoding="async"></a><figcaption>Cargo-net hooks provide anchor points for extra items carried on top.</figcaption></figure><figure><a class="fero-media-link" href="assets/fero-process/visibility.webp" aria-label="Enlarge: Ferō rear and side visibility details"><img src="assets/fero-process/visibility.webp" alt="Ferō rear and side visibility details" loading="lazy" decoding="async"></a><figcaption>Rear brake lights and side visibility lights are designed to make the trailer easier to see. Lighting performance still needs validation.</figcaption></figure></div>
+<div class="fero-system-grid">
+<details class="fero-explore" open><summary><span>Storage</span><h3>Flexible organization</h3></summary><p>The sliding cover gives access without a swinging lid. Removable dividers separate everyday gear or come out to make room for a larger item.</p></details>
+<details class="fero-explore"><summary><span>After parking</span><h3>Detach and roll</h3></summary><p>The pull handle and two-wheel layout let the cargo continue with the rider. Supports at both ends are intended to hold the trailer while parked; full-size balance and stability still need testing.</p></details>
+<details class="fero-explore"><summary><span>Extra cargo</span><h3>Cargo-net hooks</h3></summary><p>Hooks anchor a cargo net over additional items on top. The net, load limits, and anchor strength need checking before real-world use.</p></details>
+<details class="fero-explore"><summary><span>Visibility</span><h3>Rear and side lights</h3></summary><p>Rear brake lights are designed to signal braking to people behind the trailer. Side-edge lights are intended to improve visibility in low light.</p></details>
+<details class="fero-explore"><summary><span>Prototype</span><h3>Printed shell and painted finish</h3></summary><p>I divided the shell for fabrication, joined the printed plastic sections, then sanded, primed, and painted the surface. The prototype helped me study assembly and finish.</p></details>
+<details class="fero-explore"><summary><span>Production proposal</span><h3>Materials to investigate</h3></summary><p>The proposed production system uses impact-modified, UV-stabilized polypropylene for the shell, a 6061-T6 aluminum frame, polypropylene slats with acetal guides, and aluminum and steel handle and hitch components. These are proposed materials; durability, wear, and hitch fatigue remain to be tested.</p></details>
+</div></section>
 
-    <section id="system" class="fero-section shell">
-      <div class="fero-number">05</div><div><p class="eyebrow">Product system</p><h2>How the parts work together</h2></div>
-      <div class="fero-system-grid"><details class="fero-explore" open><summary><h3>Connection</h3></summary><p>The hitch is designed to pivot as the scooter turns, leans, or crosses uneven ground. A quick-release coupler lets the rider detach the trailer.</p></details><details class="fero-explore"><summary><h3>Storage</h3></summary><p>Charcoal fitted padding protects the lower body. Removable dividers organize different loads without protruding into the cargo space.</p></details><details class="fero-explore"><summary><h3>Access</h3></summary><p>The roll-top slats run in a top guide, opening the storage area without a large lid swing.</p></details><details class="fero-explore"><summary><h3>Walk mode</h3></summary><p>A telescoping handle, side handle, and kickstands at both ends help the trailer stand upright when detached.</p></details><details class="fero-explore"><summary><h3>Safety &amp; visibility</h3></summary><p>Rear brake lights, interior lights, anti-slip lines, and four net anchors per side support safer daily use.</p></details><details class="fero-explore"><summary><h3>Build strategy</h3></summary><p>Separate printable exterior panels, a lightweight structural chassis, moving wheels, and a full-scale and small-scale version for testing.</p></details></div>
-    </section>
+<section id="colors" class="fero-section shell">
+<div class="fero-number">07</div><div><p class="eyebrow">Color, material & finish</p><h2>Claret. Moss. Dune.</h2></div>
+<div class="fero-color-copy"><p>I selected Claret—a burgundy shell with a signal-orange emblem—and paired it with a graphite base. Moss and Dune extend the collection with electric-lime and electric-blue accents.</p></div>
+<div class="fero-gallery fero-gallery-one"><figure><a class="fero-media-link" href="assets/fero-process/color-collection.webp" aria-label="Enlarge: Updated Ferō collection in Dune, Claret, and Moss with contrasting bright accents"><img src="assets/fero-process/color-collection.webp" alt="Updated Ferō collection in Dune, Claret, and Moss with contrasting bright accents" loading="lazy" decoding="async"></a><figcaption>The current color collection from the process book: Dune, Claret, and Moss.</figcaption></figure></div>
+<div class="fero-color-controls fero-cmf-controls"><p class="eyebrow">Explore the finishes</p><div class="fero-swatches" role="group" aria-label="Product color">
+<button type="button" data-color="claret" aria-pressed="true"><i style="background:#733f46"></i>Claret</button>
+<button type="button" data-color="moss" aria-pressed="false"><i style="background:#4f5d4a"></i>Moss</button>
+<button type="button" data-color="dune" aria-pressed="false"><i style="background:#b49b78"></i>Dune</button>
+</div><p id="fero-color-status" aria-live="polite">Claret · #733F46 shell · Neon orange accent · Selected prototype finish</p></div>
+</section>
 
-    <section id="colors" class="fero-section shell">
-      <div class="fero-number">06</div>
-      <div><p class="eyebrow">Product colors</p><h2>Three colors. One Ferō.</h2><p>Teal, burgundy, and olive pair with a graphite base and roll-top cover.</p></div>
-      <div class="fero-color-studio" style="grid-column:1/-1">
-      <model-viewer id="fero-color-viewer" src="assets/fero-final.glb" loading="lazy" alt="Interactive Ferō color preview. Drag to rotate." camera-controls touch-action="pan-y" camera-orbit="35deg 70deg auto" shadow-intensity=".6"></model-viewer>
-      <div class="fero-color-controls"><p class="eyebrow">Explore the finishes</p><div class="fero-swatches" role="group" aria-label="Product color">
-        <button type="button" data-color="teal" aria-pressed="true"><i style="background:#3e6f70"></i>Teal</button>
-        <button type="button" data-color="burgundy" aria-pressed="false"><i style="background:#733f46"></i>Burgundy</button>
-        <button type="button" data-color="olive" aria-pressed="false"><i style="background:#4f5d4a"></i>Olive</button>
-      </div><p id="fero-color-status" aria-live="polite">Teal shell · Graphite base</p><p class="fero-control-note">Choose a finish. Drag the model to see it from another angle.</p></div>
-      </div>
-      <figure style="grid-column:1/-1;margin:2rem 0 0;min-width:0">
-        <img src="assets/fero-product-colors.webp" width="2048" height="1152" loading="lazy" alt="Three Ferō cargo trailers in teal, burgundy, and olive, each with a graphite base and roll-top cover." style="display:block;width:100%;height:auto;max-width:100%;object-fit:contain">
-        <figcaption style="display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1rem"><span>Teal</span><span>Burgundy</span><span>Olive</span></figcaption>
-      </figure>
-    </section>
-
-    <section id="reflection" class="fero-section fero-dark fero-reflection">
-      <div class="shell"><div class="fero-number">07</div><div><p class="eyebrow">Reflection</p><h2>The ride is only half the project.</h2></div>
-      <p class="fero-reflection-text">The lid changed the way I thought about Ferō. Once I pictured parking beside it and taking out a laptop, the space around the trailer mattered as much as the space inside. My next test would be to load a model, pull the trailer through a doorway, and unpack it without shifting the rest of the load.</p>
-      <details class="fero-test-plan"><summary>What I would test next</summary><p>Load the trailer with everyday gear, pull it through a doorway, and check whether the dividers keep the contents organized when unpacking.</p></details>
-      <div class="fero-next"><a href="index.html#contact">Discuss the project ↗</a><a href="index.html">Back to portfolio ↗</a></div></div>
-    </section>
-  </main>
+<section id="reflection" class="fero-section fero-dark fero-reflection"><div class="shell">
+<div class="fero-number">08</div><div><p class="eyebrow">Reflection</p><h2>Learning at the workbench.</h2></div>
+<p class="fero-reflection-text">Building Ferō made me realize how much time and effort it takes to make something that works. Joining the shell showed me where the seams needed more work. Assembling the cover let me feel how the fabric backing helped the slats bend together.</p><p class="fero-reflection-text">I also discovered how much I enjoy figuring out how parts fit and move. Some of the most satisfying moments happened at the workbench, when a small adjustment changed how the rest of the prototype came together.</p>
+<details class="fero-test-plan"><summary>What still needs testing</summary><p>Check actual packing and cover clearance, handle movement and ground clearance when tilted, parked stability, and hitch locking and motion. A full-size build is needed to evaluate load, durability, and riding performance.</p></details>
+<div class="fero-next"><a href="index.html#contact">Discuss the project</a><a href="index.html">Back to portfolio</a></div>
+</div></section>
+</main>
 
   <footer class="site-footer shell"><p>Ferō · Rolling cargo trailer</p><a href="#">Back to top ↑</a></footer>
-<script>
-(() => {
-  // Each process group opens one stage at a time, with native keyboard controls.
-  document.querySelectorAll('.fero-insight-grid,.fero-mode-grid,.fero-process,.fero-system-grid').forEach(group => {
-    group.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => {
-      if (item.open) group.querySelectorAll('details').forEach(other => { if (other !== item) other.open = false; });
-    }));
-  });
-  const links = [...document.querySelectorAll('.fero-index a')];
-  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const updateIndex = () => {
-    let active = sections[0];
-    for (const section of sections) if (section.getBoundingClientRect().top <= 170) active = section;
-    links.forEach(a => {
-      const on = a.hash === '#' + active.id;
-      if (on) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
-    });
-  };
-  window.addEventListener('scroll', updateIndex, { passive:true }); updateIndex();
-  const dialog = document.createElement('dialog');
-  dialog.className = 'fero-image-dialog'; dialog.setAttribute('aria-label','Ferō user journey enlarged');
-  dialog.innerHTML = '<button type="button">Close sketch</button><img alt="Enlarged Ferō user journey sketch" src="assets/fero-user-journey.svg">';
-  document.body.append(dialog);
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', e => { if(e.target === dialog) { const r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close(); } });
-  document.querySelector('.fero-zoom').addEventListener('click', e => { if (dialog.showModal && !e.metaKey && !e.ctrlKey) { e.preventDefault(); dialog.showModal(); } });
-  const viewer = document.querySelector('#fero-color-viewer');
-  const palette = {"teal":[0.04817182422688942,0.1589608350608804,0.162029375639111,1],"burgundy":[0.1714411007328226,0.04970656598412723,0.06124605423161761,1],"olive":[0.07818742180518633,0.10946171077829933,0.06847816984440017,1]};
-  let selected = 'teal', shellMaterials = [];
-  function applyColor() {
-    shellMaterials.forEach(material => material.pbrMetallicRoughness.setBaseColorFactor(palette[selected]));
-  }
-  viewer.addEventListener('load', () => {
-    shellMaterials = viewer.model.materials.filter(material => {
-      const [r,g,b] = material.pbrMetallicRoughness.baseColorFactor;
-      return g > .08 && g > r * 1.2 && b > r * 1.2 && g / b > .7 && g / b < 1.4;
-    });
-    applyColor();
-    if (!shellMaterials.length) document.querySelector('#fero-color-status').textContent = 'Explore the three finishes in the render below.';
-  });
-  document.querySelectorAll('[data-color]').forEach(button => button.addEventListener('click', () => {
-    selected = button.dataset.color;
-    document.querySelectorAll('[data-color]').forEach(other => other.setAttribute('aria-pressed',String(other === button)));
-    document.querySelector('#fero-color-status').textContent = button.textContent.trim() + ' shell · Graphite base';
-    applyColor();
-  }));
-})();
-</script>
+<script>(() => {
+document.querySelectorAll('.fero-insight-grid,.fero-mode-grid,.fero-process,.fero-system-grid').forEach(group => {
+group.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => { if(item.open) group.querySelectorAll('details').forEach(other => {if(other!==item) other.open=false;}); }));
+});
+const links=[...document.querySelectorAll('.fero-index a')],sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
+function updateIndex(){let active=sections[0];for(const section of sections)if(section.getBoundingClientRect().top<=170)active=section;links.forEach(a=>{if(a.hash==='#'+active.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+window.addEventListener('scroll',updateIndex,{passive:true});updateIndex();
+const dialog=document.createElement('dialog');dialog.className='fero-image-dialog';dialog.setAttribute('aria-label','Enlarged Ferō project image');
+dialog.innerHTML='<button type="button">Close image</button><img alt=""><p class="fero-dialog-caption"></p>';document.body.append(dialog);
+dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+document.querySelectorAll('.fero-media-link').forEach(link=>link.addEventListener('click',e=>{if(!dialog.showModal||e.metaKey||e.ctrlKey)return;e.preventDefault();const original=link.querySelector('img');const img=dialog.querySelector('img');img.src=link.href;img.alt=original.alt;dialog.querySelector('p').textContent=link.closest('figure')?.querySelector('figcaption')?.textContent||original.alt;dialog.showModal();}));
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+const finishes={claret:'Claret · #733F46 shell · Neon orange accent · Selected prototype finish',moss:'Moss · #4F5D4A shell · Electric lime accent',dune:'Dune · #B49B78 shell · Electric blue accent'};
+document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-color]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));document.querySelector('#fero-color-status').textContent=finishes[button.dataset.color];}));
+})();</script>
 </body>
 </html>
