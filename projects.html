@@ -24,8 +24,6 @@
     }
     .projects-page .project-link {
       display: block;
-      border: 1px solid var(--ink);
-      background: var(--paper);
       text-decoration: none;
     }
     .projects-page .project-art {
@@ -33,13 +31,6 @@
       place-items: center;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      background-color: #d1d8c9;
-      background-image:
-        linear-gradient(rgba(16, 18, 15, .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(16, 18, 15, .06) 1px, transparent 1px);
-      background-position: center;
-      background-size: 36px 36px;
-      border-bottom: 1px solid var(--ink);
     }
     .projects-page .project-sticker {
       position: relative;
@@ -91,7 +82,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 12px 20px;
-      padding: clamp(16px, 3vw, 32px);
+      padding-top: clamp(4px, 1vw, 12px);
     }
     .projects-page .project-link-content .eyebrow,
     .projects-page .project-link-description {
