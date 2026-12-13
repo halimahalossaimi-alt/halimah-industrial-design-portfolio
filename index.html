@@ -65,79 +65,9 @@
 .portrait-home .site-footer { margin-top:0; }
 @media(max-width:780px) { .portrait-home .contact-section { padding-inline:18px; } }
 
-.portrait-home .home-project-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  margin-top: clamp(20px, 3vw, 30px);
-  padding: 11px 17px;
-  border: 1px solid #10120f;
-  background: #d4ff4f;
-  color: #10120f;
-  font-size: .95rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-.portrait-home .home-project-cta:hover {
-  background: #10120f;
-  color: #f3f6ef;
-}
-.portrait-home :is(.home-project-cta, .home-project-card, .site-header a):focus-visible {
+.portrait-home .site-header a:focus-visible {
   outline: 2px solid #10120f;
   outline-offset: 4px;
-}
-.portrait-home .home-featured-project {
-  padding-block: clamp(42px, 6vw, 86px);
-}
-.portrait-home .home-project-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: stretch;
-  border: 1px solid #10120f;
-  background: #e4e8de;
-  color: #10120f;
-  text-decoration: none;
-}
-.portrait-home .home-project-image {
-  min-width: 0;
-  aspect-ratio: 4 / 3;
-}
-.portrait-home .home-project-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left center;
-}
-.portrait-home .home-project-copy {
-  align-self: center;
-  min-width: 0;
-  padding: clamp(22px, 4vw, 56px);
-}
-.portrait-home .home-project-copy .eyebrow {
-  margin: 0 0 14px;
-  color: #34443b;
-}
-.portrait-home .home-project-copy h2 {
-  margin: 0 0 14px;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: .95;
-  letter-spacing: -.06em;
-}
-.portrait-home .home-project-copy p:not(.eyebrow) {
-  max-width: 30ch;
-  margin: 0 0 22px;
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-  line-height: 1.45;
-}
-.portrait-home .home-project-action {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.portrait-home .home-project-card:hover .home-project-action {
-  text-decoration-thickness: 2px;
 }
 @media (max-width: 780px) {
   .portrait-home .site-header {
@@ -174,11 +104,6 @@
     bottom: 6px;
   }
 }
-@media (max-width: 620px) {
-  .portrait-home .home-project-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 </style>
 </head>
 <body class="portrait-home">
@@ -201,22 +126,7 @@
       <div class="hero-title">
         <p class="eyebrow">Industrial Design · ASU · 2026</p>
         <h1><span>Industrial</span><span>Design</span><span>Portfolio.</span></h1>
-        <a class="home-project-cta" href="fero.html">View Ferō case study <span aria-hidden="true">→</span></a>
       </div>
-    </section>
-
-    <section class="home-featured-project shell" aria-labelledby="featured-fero-title">
-      <a class="home-project-card" href="fero.html" aria-labelledby="featured-fero-title featured-fero-action">
-        <div class="home-project-image">
-          <img src="assets/fero-process/hero-claret.webp?v=current-3" width="2048" height="1152" loading="lazy" decoding="async" alt="Claret and graphite Ferō trailer with its sliding cover closed.">
-        </div>
-        <div class="home-project-copy">
-          <p class="eyebrow">Featured project</p>
-          <h2 id="featured-fero-title">Ferō</h2>
-          <p>A detachable cargo trailer for student scooter commuters.</p>
-          <span class="home-project-action" id="featured-fero-action">Explore the case study <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
     </section>
 
     <section id="about" class="about-section shell" aria-labelledby="about-title">
