@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Industrial design projects by Halimah Alossaimi.">
+  <title>Projects — Halimah Alossaimi</title>
+  <link rel="stylesheet" href="styles.css?v=clean-hero">
+  <link rel="stylesheet" href="portfolio-nav.css">
+  <style>
+    .projects-page main {
+      padding-block: clamp(42px, 7vw, 100px) 0;
+    }
+    .projects-page h1 {
+      margin-bottom: clamp(24px, 4vw, 52px);
+      font-size: clamp(3.6rem, 10vw, 8rem);
+      font-weight: 400;
+    }
+    .projects-page .project-directory {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 24px;
+      max-width: 680px;
+    }
+    .projects-page .project-link {
+      display: block;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      text-decoration: none;
+    }
+    .projects-page .project-link img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #d5d7d5;
+      border-bottom: 1px solid var(--ink);
+    }
+    .projects-page .project-link-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px 20px;
+      padding: clamp(16px, 3vw, 32px);
+    }
+    .projects-page .project-link-content .eyebrow,
+    .projects-page .project-link-description {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+    .projects-page .project-link-content h2 {
+      align-self: center;
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+    .projects-page .project-link-description {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .projects-page .project-link-arrow {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-size: 1.25rem;
+    }
+    .projects-page .project-link:is(:hover, :focus-visible) .project-link-arrow {
+      background: var(--orange);
+    }
+    .projects-page .site-footer {
+      margin-top: clamp(52px, 8vw, 108px);
+    }
+  </style>
+</head>
+<body id="top" class="projects-page">
+  <header class="site-header portfolio-header">
+    <a class="wordmark" href="index.html">Halimah Alossaimi</a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <h1>Projects</h1>
+    <div class="project-directory">
+      <a class="project-link" href="fero.html" aria-labelledby="fero-project-title" aria-describedby="fero-project-description">
+        <img src="assets/fero-process/hero-claret.webp?v=current-3" width="2048" height="1152" alt="">
+        <div class="project-link-content">
+          <p class="eyebrow">Industrial Design · 2026</p>
+          <h2 id="fero-project-title">Ferō</h2>
+          <span class="project-link-arrow" aria-hidden="true">→</span>
+          <p class="project-link-description" id="fero-project-description">A detachable cargo trailer for students who commute by scooter.</p>
+        </div>
+      </a>
+    </div>
+  </main>
+  <footer class="site-footer shell">
+    <p>Industrial Designer</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

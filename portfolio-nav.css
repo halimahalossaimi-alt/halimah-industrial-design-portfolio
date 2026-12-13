@@ -1,0 +1,45 @@
+.site-header.portfolio-header a:focus-visible {
+  outline: 2px solid #10120f;
+  outline-offset: 4px;
+}
+
+.site-header.portfolio-header nav a[aria-current="location"]::after {
+  right: 0;
+}
+
+@media (max-width: 780px) {
+  .site-header.portfolio-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 2px;
+    padding-block: 6px 4px;
+  }
+  .site-header.portfolio-header .wordmark {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 44px;
+  }
+  .site-header.portfolio-header nav {
+    width: 100%;
+    max-width: none;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0 2px;
+  }
+  .site-header.portfolio-header nav a:nth-child(n) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 1px;
+    font-size: .66rem;
+    white-space: nowrap;
+  }
+  .site-header.portfolio-header nav a::after {
+    bottom: 6px;
+  }
+}

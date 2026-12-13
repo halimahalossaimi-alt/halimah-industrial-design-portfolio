@@ -65,54 +65,16 @@
 .portrait-home .site-footer { margin-top:0; }
 @media(max-width:780px) { .portrait-home .contact-section { padding-inline:18px; } }
 
-.portrait-home .site-header a:focus-visible {
-  outline: 2px solid #10120f;
-  outline-offset: 4px;
-}
-@media (max-width: 780px) {
-  .portrait-home .site-header {
-    display: grid;
-    align-items: center;
-    gap: 2px;
-    padding-block: 6px 4px;
-  }
-  .portrait-home .site-header .wordmark {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    min-height: 44px;
-  }
-  .portrait-home .site-header nav {
-    width: 100%;
-    max-width: none;
-    flex-flow: row wrap;
-    justify-content: space-between;
-    align-items: stretch;
-    gap: 0 2px;
-  }
-  .portrait-home .site-header nav a:nth-child(n) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 4px;
-    font-size: .66rem;
-    white-space: nowrap;
-  }
-  .portrait-home .site-header nav a::after {
-    bottom: 6px;
-  }
-}
 </style>
+  <link rel="stylesheet" href="portfolio-nav.css">
 </head>
 <body class="portrait-home">
-  <header class="site-header">
+  <header class="site-header portfolio-header">
     <a class="wordmark" href="index.html">Halimah Alossaimi</a>
     <nav aria-label="Primary navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="#about">About</a>
-      <a href="fero.html">Ferō</a>
+      <a href="projects.html">Projects</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
