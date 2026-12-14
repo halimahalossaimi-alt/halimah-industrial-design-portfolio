@@ -60,11 +60,12 @@
   padding-block: clamp(10px, 2vw, 28px);
 }
 
-.case-study-page .case-hero-image {
-  width: min(100%, 580px);
-  max-height: min(55vw, 490px);
-  object-fit: contain;
-  filter: drop-shadow(0 10px 16px rgba(16, 18, 15, .16));
+.case-study-page .case-hero {
+  overflow: hidden;
+}
+
+.case-study-page .case-hero .portfolio-sticker {
+  width: min(88%, calc(clamp(180px, 62vw, 430px) * var(--sticker-ratio)));
 }
 
 .case-study-page .case-section {
@@ -147,9 +148,6 @@
   .case-study-page .case-intro,
   .case-study-page .case-section {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .case-study-page .case-hero-image {
-    max-height: min(72vw, 430px);
   }
 }
 
