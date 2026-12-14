@@ -18,19 +18,28 @@
     }
     .projects-page .project-directory {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-      gap: 24px;
-      max-width: 680px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(48px, 7vw, 100px) clamp(28px, 5vw, 72px);
     }
     .projects-page .project-link {
       display: block;
       text-decoration: none;
     }
     .projects-page .project-art {
+      position: relative;
       display: grid;
       place-items: center;
       aspect-ratio: 16 / 9;
       overflow: hidden;
+    }
+    .projects-page .project-product {
+      position: absolute;
+      top: 10%;
+      left: 14%;
+      width: 72%;
+      height: 80%;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 7px rgba(16, 18, 15, .18));
     }
     .projects-page .project-sticker {
       position: relative;
@@ -111,6 +120,11 @@
     .projects-page .site-footer {
       margin-top: clamp(52px, 8vw, 108px);
     }
+    @media (max-width: 780px) {
+      .projects-page .project-directory {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
   </style>
 </head>
 <body id="top" class="projects-page">
@@ -137,6 +151,46 @@
           <h2 id="fero-project-title">Ferō</h2>
           <span class="project-link-arrow" aria-hidden="true">→</span>
           <p class="project-link-description" id="fero-project-description">A detachable cargo trailer for students who commute by scooter.</p>
+        </div>
+      </a>
+      <a class="project-link" href="revive.html" aria-labelledby="revive-project-title" aria-describedby="revive-project-description">
+        <div class="project-art">
+          <img class="project-product" src="assets/portfolio/revive-hero.png" width="644" height="820" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="project-link-content">
+          <h2 id="revive-project-title">Revive</h2>
+          <span class="project-link-arrow" aria-hidden="true">→</span>
+          <p class="project-link-description" id="revive-project-description">A countertop system that helps first-time plant owners care for water-grown plants.</p>
+        </div>
+      </a>
+      <a class="project-link" href="pawtro.html" aria-labelledby="pawtro-project-title" aria-describedby="pawtro-project-description">
+        <div class="project-art">
+          <img class="project-product" src="assets/portfolio/pawtro-hero.png" width="820" height="786" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="project-link-content">
+          <h2 id="pawtro-project-title">Pawtro</h2>
+          <span class="project-link-arrow" aria-hidden="true">→</span>
+          <p class="project-link-description" id="pawtro-project-description">A dog boot concept designed to protect paws on outdoor terrain while allowing natural movement.</p>
+        </div>
+      </a>
+      <a class="project-link" href="autera.html" aria-labelledby="autera-project-title" aria-describedby="autera-project-description">
+        <div class="project-art">
+          <img class="project-product" src="assets/portfolio/autera-hero.png" width="785" height="820" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="project-link-content">
+          <h2 id="autera-project-title">Autera</h2>
+          <span class="project-link-arrow" aria-hidden="true">→</span>
+          <p class="project-link-description" id="autera-project-description">A semi-private treatment pod concept built around patient comfort, privacy, and room for a caregiver.</p>
+        </div>
+      </a>
+      <a class="project-link" href="solvo.html" aria-labelledby="solvo-project-title" aria-describedby="solvo-project-description">
+        <div class="project-art">
+          <img class="project-product" src="assets/portfolio/solvo-hero.png" width="820" height="545" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="project-link-content">
+          <h2 id="solvo-project-title">Solvo</h2>
+          <span class="project-link-arrow" aria-hidden="true">→</span>
+          <p class="project-link-description" id="solvo-project-description">A packable lounge chair concept for moving between shore and water.</p>
         </div>
       </a>
     </div>
