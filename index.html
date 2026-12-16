@@ -61,122 +61,6 @@
 .portrait-home .site-footer { margin-top:0; }
 @media(max-width:780px) { .portrait-home .contact-section { padding-inline:18px; } }
 
-
-/* The portrait scene stays in place for a short stretch of normal scrolling. */
-.portrait-home .hero-space,
-.portrait-home .hero-scroll-link {
-  display:none;
-}
-@media (min-height:560px) and (prefers-reduced-motion:no-preference) {
-  .portrait-home { overflow-x:clip; }
-  .portrait-home .hero-scroll.is-immersive {
-    --scene-progress:0;
-    --scene-travel:clamp(260px,54svh,500px);
-    padding-bottom:var(--scene-travel);
-    background:#b4c3b5;
-  }
-  .portrait-home .is-immersive .hero {
-    position:sticky;
-    top:0;
-    isolation:isolate;
-    height:calc(100svh - var(--scene-top,64px));
-    grid-template-rows:minmax(0,1fr);
-    padding-block:20px 76px;
-    overflow:clip;
-    background:radial-gradient(ellipse at 26% 42%,#d2dac8 0%,transparent 59%),
-               linear-gradient(145deg,#becbbd,#a9bdb1);
-  }
-  .portrait-home .is-immersive .hero-space {
-    display:block;
-    position:absolute;
-    inset:0;
-    z-index:-1;
-    overflow:hidden;
-    pointer-events:none;
-  }
-  .portrait-home .hero-space::before {
-    content:"";
-    position:absolute;
-    inset:0;
-    background-image:linear-gradient(#355a4f14 1px,transparent 1px),
-                     linear-gradient(90deg,#355a4f14 1px,transparent 1px);
-    background-size:72px 72px;
-    opacity:calc(1 - var(--scene-progress) * .7);
-    mask-image:linear-gradient(#000 10%,transparent 85%);
-  }
-  .portrait-home .hero-space::after {
-    content:"";
-    position:absolute;
-    inset:39% -62% -74%;
-    background-image:linear-gradient(#36594a6b 1px,transparent 1px),
-                     linear-gradient(90deg,#36594a6b 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse at 50% 44%,#000 5%,transparent 69%);
-    transform-origin:center 0;
-    transform:perspective(650px) rotateX(64deg) translateY(calc(var(--scene-progress) * 120px));
-    opacity:calc(.28 + var(--scene-progress) * .65);
-  }
-  .portrait-home .is-immersive .particle-sphere {
-    width:min(120%,980px,calc(100svh - var(--scene-top,64px) - 38px));
-    align-self:center;
-    transform:translateY(6%);
-  }
-  .portrait-home .is-immersive .hero-title {
-    transform:perspective(1100px) translate3d(0,calc(var(--scene-progress) * -34px),
-      calc(var(--scene-progress) * 58px)) rotateY(calc(var(--scene-progress) * -8deg));
-    transform-origin:left center;
-  }
-  .portrait-home .is-immersive .hero-scroll-link {
-    position:absolute;
-    inset:auto auto 20px var(--hero-gutter);
-    z-index:4;
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    min-height:44px;
-    color:var(--ink);
-    font-family:var(--mono,monospace);
-    font-size:.75rem;
-    letter-spacing:.04em;
-    text-underline-offset:4px;
-  }
-  .portrait-home .hero-scroll-link span {
-    display:grid;
-    width:30px;
-    aspect-ratio:1;
-    place-items:center;
-    border:1px solid currentColor;
-    border-radius:50%;
-    font-size:1rem;
-  }
-  .portrait-home .hero-scroll-link:hover span,
-  .portrait-home .hero-scroll-link:focus-visible span {
-    color:#10120f;
-    background:#d4ff4f;
-  }
-}
-@media (max-width:760px) and (min-height:560px) and (prefers-reduced-motion:no-preference) {
-  .portrait-home .hero-scroll.is-immersive {
-    --scene-travel:clamp(205px,36svh,330px);
-  }
-  .portrait-home .is-immersive .hero {
-    grid-template-rows:minmax(0,1fr) auto;
-    gap:10px;
-    padding-block:14px 74px;
-  }
-  .portrait-home .is-immersive .particle-sphere {
-    width:min(100%,480px,calc(100svh - var(--scene-top,96px) - 245px));
-    transform:none;
-  }
-  .portrait-home .is-immersive .hero-title {
-    transform:translateY(calc(var(--scene-progress) * -10px));
-  }
-  .portrait-home .is-immersive .hero h1 {
-    font-size:clamp(2.15rem,min(11vw,8.8svh),4.6rem);
-  }
-  .portrait-home .is-immersive .hero-scroll-link { bottom:14px; }
-}
-
 </style>
   <link rel="stylesheet" href="portfolio-nav.css">
 </head>
@@ -193,18 +77,14 @@
   </header>
 
   <main>
-    <div class="hero-scroll" data-hero-scroll>
-      <section class="hero shell" aria-labelledby="home-title">
-        <div class="hero-space" aria-hidden="true"></div>
-        <div class="particle-sphere" aria-hidden="true">
-          <canvas id="hero-particle-sphere"></canvas>
-        </div>
-        <div class="hero-title">
-          <h1 id="home-title"><span>Industrial</span> <span>Design</span> <span>Portfolio.</span></h1>
-        </div>
-        <a class="hero-scroll-link" href="#about">About me <span aria-hidden="true">↓</span></a>
-      </section>
-    </div>
+    <section class="hero shell">
+      <div class="particle-sphere" aria-hidden="true">
+        <canvas id="hero-particle-sphere"></canvas>
+      </div>
+      <div class="hero-title">
+        <h1><span>Industrial</span><span>Design</span><span>Portfolio.</span></h1>
+      </div>
+    </section>
 
     <section id="about" class="about-section shell" aria-labelledby="about-title">
       <div class="about-topline">
@@ -315,7 +195,7 @@
     <p>Industrial Designer</p>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="particle-sphere.js?v=immersive-1"></script>
+  <script src="particle-sphere.js?v=portrait-1"></script>
   <script src="site-motion.js"></script>
   <script src="education-timeline.js?v=1"></script>
 </body>
