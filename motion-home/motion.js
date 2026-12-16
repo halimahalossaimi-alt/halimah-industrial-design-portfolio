@@ -1,7 +1,7 @@
 const caseBase='';
 const projects=[
 {name:'Ferō',url:'fero.html',tag:'Micromobility',desc:'A detachable cargo trailer for students who commute by scooter.',image:'assets/fero-process/hero-claret.webp',model:'assets/fero-current.glb',bg:'#C0C4C3',fg:'#352b2d'},
-{name:'Revive',url:'revive.html',tag:'Home & lifestyle',desc:'A countertop system that helps first-time plant owners care for water-grown plants.',image:'assets/portfolio/revive-final-product-render.webp',model:'assets/portfolio/revive.glb',bg:'#D8DBDA',fg:'#293e31'},
+{name:'Revive',url:'revive.html',tag:'Home & lifestyle',desc:'A countertop system that helps first-time plant owners care for water-grown plants.',image:'assets/portfolio/revive-final-product-render.webp',model:'assets/portfolio/revive.glb?v=clear-reservoir-1',bg:'#D8DBDA',fg:'#293e31'},
 {name:'Pawtro',url:'pawtro.html',tag:'Outdoor recreation',desc:'A dog boot concept designed to protect paws on outdoor terrain while allowing natural movement.',image:'assets/portfolio/pawtro-boot-render.jpg',bg:'#C0C4C3',fg:'#354030'},
 {name:'Autera',url:'autera.html',tag:'Healthcare design',desc:'A semi-private treatment pod concept built around patient comfort, privacy, and room for a caregiver.',image:'assets/portfolio/autera-intro.webp',bg:'#D8DBDA',fg:'#44352e'},
 {name:'Solvo',url:'solvo.html',tag:'Furniture & recreation',desc:'A packable lounge chair concept for moving between shore and water.',image:'assets/portfolio/solvo-intro.webp',model:'assets/portfolio/solvo.glb?v=clear-vinyl-1',bg:'#C0C4C3',fg:'#283a2d'}
