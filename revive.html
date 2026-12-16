@@ -9,6 +9,73 @@
   <link rel="stylesheet" href="portfolio-nav.css">
   <link rel="stylesheet" href="portfolio-stickers.css">
   <link rel="stylesheet" href="case-study.css?v=stickers">
+  <style>
+    .revive-section-body {
+      min-width: 0;
+    }
+
+    .revive-section-body > * + * {
+      margin-top: clamp(20px, 3vw, 32px);
+    }
+
+    .case-study-page .revive-section-body .revive-visual {
+      margin-top: clamp(20px, 3vw, 32px);
+    }
+
+    .case-study-page .revive-visual img {
+      display: block;
+      aspect-ratio: auto;
+    }
+
+    .revive-states {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .revive-states li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .revive-states li::before {
+      content: "";
+      flex: 0 0 10px;
+      align-self: center;
+      height: 10px;
+      border: 1px solid #0003;
+      border-radius: 50%;
+      background: var(--state-color);
+    }
+
+    .revive-palette {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .revive-palette div {
+      padding: 11px 8px;
+      border: 1px solid #0003;
+      background: var(--swatch-color);
+      color: var(--swatch-ink, #1e241c);
+      text-align: center;
+    }
+
+    .revive-palette dt {
+      font-weight: 700;
+    }
+
+    .revive-palette dd {
+      margin: 2px 0 0;
+      font-size: .8rem;
+    }
+  </style>
 </head>
 <body id="top" class="case-study-page">
   <header class="site-header portfolio-header">
@@ -40,7 +107,43 @@
 
       <section class="case-section" aria-labelledby="case-brief">
         <h2 id="case-brief">Design brief</h2>
-        <p>I wanted to make water-grown plants approachable for people who were new to plant care. I focused on making the system easy to check at a glance and giving the product a form that would sit comfortably in a home.</p>
+        <p>It can be hard to tell what a plant needs when advice is scattered across apps and articles and care routines are hard to keep up. I designed Revive to make water-grown plants easier to care for, with cues people can read at a glance.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="case-detail">
+        <h2 id="case-detail">How Revive works</h2>
+        <p>A small pump lifts water from the reservoir through the central core into the clear upper chamber. The roots sit partly in the circulating water, and excess water drains back through the overflow channels by gravity. The transparent housing makes the roots and water visible, while a soft-touch silicone shell covers the base.</p>
+        <figure class="case-detail">
+          <img src="assets/portfolio/revive-circulation.jpg" width="1200" height="776" alt="Revive assembly drawing with upper chamber, reservoir, pump, and glow ring" loading="lazy" decoding="async">
+          <figcaption>The assembly study separates the water path, pump, and glow ring.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-section" aria-labelledby="case-feedback">
+        <h2 id="case-feedback">Care cues at a glance</h2>
+        <div class="revive-section-body">
+          <p>The light ring changes color with the plant’s status. The concept also uses a rising upper chamber to draw attention and visible water movement as a cue.</p>
+          <ul class="revive-states" aria-label="Light ring states">
+            <li style="--state-color: #779366"><span><strong>Thriving</strong> · All good</span></li>
+            <li style="--state-color: #e5c578"><span><strong>Attention</strong> · Check soon</span></li>
+            <li style="--state-color: #d98169"><span><strong>Urgent</strong> · Care needed now</span></li>
+          </ul>
+          <figure class="revive-visual">
+            <img src="assets/portfolio/revive-care-states.webp" width="1058" height="684" alt="Revive concept with green, amber, and red light. The upper chamber is raised in the urgent state." loading="lazy" decoding="async">
+            <figcaption>Concept renders show how light and motion communicate urgency.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="case-app">
+        <h2 id="case-app">Companion app concept</h2>
+        <div class="revive-section-body">
+          <p>The app gives people more detail when they need it. A plant profile shows its current condition and water level, alerts point out when it needs attention, and the care history shows how conditions change over time.</p>
+          <figure class="revive-visual">
+            <img src="assets/portfolio/revive-app-concept.webp" width="844" height="590" alt="Three app mockups showing a plant overview, water level and refill guidance, and a week of care history." loading="lazy" decoding="async">
+            <figcaption>Concept screens for the plant overview, water level, and care history.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="case-section" aria-labelledby="case-process">
@@ -105,15 +208,6 @@
         </div>
       </section>
 
-      <section class="case-section" aria-labelledby="case-detail">
-        <h2 id="case-detail">Water circulation and feedback</h2>
-        <p>Water moves from the reservoir through the central core to reach the roots. Excess water returns through an overflow channel. An ambient glow ring is intended to communicate care cues through color.</p>
-        <figure class="case-detail">
-          <img src="assets/portfolio/revive-circulation.jpg" width="1200" height="776" alt="Revive assembly drawing with upper chamber, reservoir, pump, and glow ring" loading="lazy" decoding="async">
-          <figcaption>The assembly study separates the water path, pump, and glow ring.</figcaption>
-        </figure>
-      </section>
-
       <section class="case-section" aria-labelledby="case-renders">
         <h2 id="case-renders">Final renders</h2>
         <div class="case-gallery">
@@ -125,6 +219,21 @@
             <img src="assets/portfolio/revive-exploded-product-render.webp" width="1440" height="810" alt="Side-by-side render of Revive assembled and with its components separated" loading="lazy" decoding="async">
             <figcaption>An exploded view shows how the chamber, ring, and base fit together.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="case-brand">
+        <h2 id="case-brand">Brand identity</h2>
+        <div class="revive-section-body">
+          <p>I wanted Revive to feel calm and easy to approach. The visual identity uses circles, rounded rectangles, and capsules, with soft light and water ripples as references. Moss and oat are the primary colors, with sage as an accent.</p>
+          <figure class="revive-visual">
+            <img src="assets/portfolio/revive-brand-lockup.webp" width="1252" height="528" alt="Revive wordmark and monogram with the tagline care, clarity, confidence." loading="lazy" decoding="async">
+          </figure>
+          <dl class="revive-palette" aria-label="Revive brand colors">
+            <div style="--swatch-color: #434e3d; --swatch-ink: #fff"><dt>Moss</dt><dd>#434E3D</dd></div>
+            <div style="--swatch-color: #ebe8e3"><dt>Oat</dt><dd>#EBE8E3</dd></div>
+            <div style="--swatch-color: #b7bf8d"><dt>Sage</dt><dd>#B7BF8D</dd></div>
+          </dl>
         </div>
       </section>
 
