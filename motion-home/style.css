@@ -181,3 +181,10 @@ nav a.active,nav a:hover,nav a:focus-visible{border-bottom-color:var(--lime)}
 :root{--paper:#E1E3E2;--muted:#34413d;--line:#B1B6B3;--panel:#C0C4C3}
 header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
 .projects-head .all-projects{text-decoration:underline;text-underline-offset:4px;margin-left:.5em;white-space:nowrap}
+
+/* Timeline markers align with the continuous SVG guide, not an independent rail. */
+.education .timeline,.education.dark-chapter .timeline{border-left-color:transparent}
+.education .timeline-progress{display:none}
+.education .education-step{transform:none;transition:opacity .65s}
+.education .education-step::before{box-sizing:border-box;left:-42.5px;width:13px;height:13px}
+.education .education-step.milestone-lit{opacity:1}

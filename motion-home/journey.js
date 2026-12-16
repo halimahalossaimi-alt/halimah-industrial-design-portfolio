@@ -39,7 +39,7 @@
     if(image.naturalWidth&&image.naturalHeight){let scale=Math.min(w/image.naturalWidth,ht/image.naturalHeight);w=image.naturalWidth*scale;ht=image.naturalHeight*scale}
     const pad=3, left=img.x+(img.w-w)/2-pad,right=img.x+(img.w+w)/2+pad,top=img.y+(img.h-ht)/2-pad,bottom=img.y+(img.h+ht)/2+pad,mid=(left+right)/2;
     gutter=Math.max(11,W*.035); const entryY=Math.min(a.y-28,top-35), heroEnd=h.y+h.h, exitY=bottom+35;
-    const joinY=W<=700?tl.y:ed.y+28;
+    const joinY=W<=700?tl.y-32:Math.min(ed.y+28,tl.y-24);
     const timelineX=tl.x;
     svg.setAttribute('width',W);const ct=box(contact), ctTitle=box(contact.querySelector('h2')), contactEnd=ctTitle.y+ctTitle.h*.30;
     svg.setAttribute('height',Math.ceil(ct.y+ct.h));svg.replaceChildren();strokes=[];nodes=[];
@@ -73,9 +73,11 @@
     const base=document.createElementNS(ns,'rect');base.setAttribute('width',W);base.setAttribute('height',Math.ceil(ct.y+ct.h));base.setAttribute('fill','white');mask.append(base);
     holes=titles.slice(0,-1).map(()=>{const hole=document.createElementNS(ns,'circle');hole.setAttribute('fill','black');mask.append(hole);return hole});
     defs.append(mask);svg.prepend(defs);projectLine.setAttribute('mask','url(#project-milestone-cutouts)');
-    path([[gutter,joinY],[timelineX,joinY],[timelineX,tl.y]],joinY,Math.max(joinY+80,tl.y));
-    const exitEdu=ed.y+ed.h-24;
-    path([[timelineX,tl.y+tl.h],[timelineX,exitEdu],[gutter,exitEdu]],tl.y+tl.h,exitEdu+40);
+    // The entire education route uses the same SVG stroke, including the timeline.
+    path([[gutter,joinY],[timelineX,joinY],[timelineX,tl.y]],joinY,tl.y);
+    path([[timelineX,tl.y],[timelineX,tl.y+tl.h]],tl.y,tl.y+tl.h);
+    const exitEdu=Math.max(tl.y+tl.h+1,ed.y+ed.h-24);
+    path([[timelineX,tl.y+tl.h],[timelineX,exitEdu],[gutter,exitEdu]],tl.y+tl.h,exitEdu);
     path([[gutter,exitEdu],[gutter,contactEnd-6]],exitEdu,contactEnd-6);
     // Project milestones live on the sticky headings in CSS, not in the
     // document-wide SVG. This guarantees the same position as each title.
@@ -105,10 +107,8 @@
       word.style.setProperty('--charge',clamp((charge*total-prior)/len)*100+'%');
       prior+=len;
     });
-    const tlRect=timeline.getBoundingClientRect();
-    timeline.style.setProperty('--edu',reduced.matches?1:clamp((innerHeight*.86-tlRect.top)/Math.max(1,tlRect.height)));
     education.classList.toggle('dark-chapter',reduced.matches||education.getBoundingClientRect().top<innerHeight*.72);
-    timeline.querySelectorAll('.education-step').forEach(step=>step.classList.toggle('milestone-lit',reduced.matches||step.getBoundingClientRect().top+8<=innerHeight*.86));
+    timeline.querySelectorAll('.education-step').forEach(step=>step.classList.toggle('milestone-lit',reduced.matches||box(step).y+8<=tip));
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;update()})}}
   window.addEventListener('scroll',schedule,{passive:true});
