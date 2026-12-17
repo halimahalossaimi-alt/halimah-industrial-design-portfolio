@@ -163,3 +163,28 @@
   height: auto;
   background: #10120f;
 }
+
+
+/* Modern Gallery palette — match the homepage, without altering Ferō. */
+body.case-study-page:not(.fero-page) {
+  --paper: #E1E3E2;
+  --ink: #141a17;
+  --muted: #34413d;
+  --line: #B1B6B3;
+  --panel: #C0C4C3;
+  --yellow: #d4ff4f;
+  --lime: #d4ff4f;
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(20,26,23,.035) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(20,26,23,.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.case-study-page:not(.fero-page) figure img {
+  background-color: var(--paper);
+}
+
+/* Keep the same neon navigation accent as the homepage. */
+.case-study-page:not(.fero-page) .site-header.portfolio-header nav a::after {
+  background-color: var(--lime);
+}
