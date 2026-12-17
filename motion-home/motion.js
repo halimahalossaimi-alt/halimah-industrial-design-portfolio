@@ -20,7 +20,7 @@ canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect()
 function build(){w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(devicePixelRatio,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const size=Math.min(w*.91,h*.78),left=(w-size)/2,top=(h-size)/2;dots=[];for(let i=0;i<coordinates.length;i+=2){const u=coordinates[i]/140,v=coordinates[i+1]/140,x=left+u*size,y=top+v*size,theta=Math.atan2(y-h*.5,x-w*.5),seed=(i*.61803398875)%1,feather=ease(clamp((v-.79)/.19)),edgeAlpha=1-feather*(.93+.07*seed);dots.push({x,y:y+size*.035*feather*(seed-.5),edgeAlpha,r:Math.max(.65,size/140*.40),seed,dx:0,dy:0,vx:0,vy:0,scatterX:Math.cos(theta)*(.45+Math.random())*w*.5,scatterY:Math.sin(theta)*(.45+Math.random())*h*.5,sx:(Math.random()-.5)*w*1.3,sy:-h*(.4+Math.random()),delay:Math.random()*.35});}ready=true}
 window.addEventListener('resize',build);build();
 const sections=[...document.querySelectorAll('.project')];const connectors=[...document.querySelectorAll('.connector')],about=document.querySelector('.about'),timeline=document.querySelector('.timeline');const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.16});document.querySelectorAll('.reveal,.education-step').forEach(x=>reveal.observe(x));
-let lastScroll=-1;function frame(t){let y=scrollY,hh=innerHeight,progress=clamp(y/Math.max(1,hero.offsetHeight-hh));let scatter=ease(clamp((progress-.035)/.34)),enter=clamp((t-start)/1800);const gather=ease(clamp((progress-.36)/.36)),settled=ease(clamp((progress-.62)/.12)),flow=ease(clamp((progress-.76)/.24)),ignite=ease(clamp((progress-.08)/.16));const nodeRadius=w<=700?13:18;const originY=hintLine.getBoundingClientRect().top-canvas.getBoundingClientRect().top+19;if(ready&&(progress<1||lastScroll!==y)){ctx.clearRect(0,0,w,h);for(const d of dots){let f=reduced?1:ease(clamp((enter-d.delay)/(1-d.delay))),p=reduced?0:scatter;const ox=d.x+d.dx-pointer.x,oy=d.y+d.dy-pointer.y,dist=Math.hypot(ox,oy);if(!reduced){if(pointer.active&&dist<78&&dist>.1){const force=(1-dist/78)*1.7;d.vx+=ox/dist*force;d.vy+=oy/dist*force}d.vx=(d.vx-d.dx*.055)*.83;d.vy=(d.vy-d.dy*.055)*.83;d.dx+=d.vx;d.dy+=d.vy}const isNeon=d.seed>.975, isStream=d.seed>.90;
+let lastScroll=-1,originWinkStart=null;function frame(t){let y=scrollY,hh=innerHeight,progress=clamp(y/Math.max(1,hero.offsetHeight-hh));let scatter=ease(clamp((progress-.035)/.34)),enter=clamp((t-start)/1800);const gather=ease(clamp((progress-.36)/.36)),settled=ease(clamp((progress-.62)/.12)),flow=ease(clamp((progress-.82)/.18)),ignite=ease(clamp((progress-.08)/.16));const nodeRadius=w<=700?15:20; if(progress<.68)originWinkStart=null;else if(progress>=.745&&originWinkStart===null)originWinkStart=t;const winkAge=originWinkStart===null?-1:t-originWinkStart;const originWink=winkAge<0?0:ease(clamp(winkAge/95))*(1-ease(clamp((winkAge-290)/150)));const originY=hintLine.getBoundingClientRect().top-canvas.getBoundingClientRect().top+19;if(ready&&(progress<1||lastScroll!==y)){ctx.clearRect(0,0,w,h);for(const d of dots){let f=reduced?1:ease(clamp((enter-d.delay)/(1-d.delay))),p=reduced?0:scatter;const ox=d.x+d.dx-pointer.x,oy=d.y+d.dy-pointer.y,dist=Math.hypot(ox,oy);if(!reduced){if(pointer.active&&dist<78&&dist>.1){const force=(1-dist/78)*1.7;d.vx+=ox/dist*force;d.vy+=oy/dist*force}d.vx=(d.vx-d.dx*.055)*.83;d.vy=(d.vy-d.dy*.055)*.83;d.dx+=d.vx;d.dy+=d.vy}const isNeon=d.seed>.975, isStream=d.seed>.90;
 let px=d.x+d.sx*(1-f)+d.scatterX*p+d.dx,py=d.y+d.sy*(1-f)+d.scatterY*p+d.dy,alpha=f*(1-p)*d.edgeAlpha,radius=d.r*(1-p*.25)*(.6+.4*d.edgeAlpha),color=isNeon?'#d4ff4f':'#10120f';
 if(isStream&&!reduced){
   // Burst first, then arc toward a single origin milestone after the title has revealed.
@@ -44,7 +44,15 @@ if(isStream&&!reduced){
 ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.arc(px,py,radius,0,Math.PI*2);ctx.fill()}
 ctx.globalAlpha=1;
 if(!reduced&&flow>0){ctx.beginPath();ctx.strokeStyle='#d4ff4f';ctx.lineWidth=w<=700?2.5:3;ctx.lineCap='butt';ctx.moveTo(w*.5,originY+nodeRadius);ctx.lineTo(w*.5,originY+nodeRadius+(h-originY-nodeRadius)*flow);ctx.stroke()}
-if(!reduced&&settled>0){ctx.globalAlpha=settled;ctx.fillStyle='#d4ff4f';ctx.beginPath();ctx.arc(w*.5,originY,nodeRadius*(.72+.28*settled),0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
+if(!reduced&&settled>0){
+  // The incoming particles meet at a neon disc, reveal the brand's smile,
+  // wink once, then pass the journey down from the bottom of the circle.
+  const faceMix=window.HAParticleSmile?ease(clamp((progress-.69)/.055)):0;
+  const rr=nodeRadius*(.72+.28*settled);
+  if(faceMix<1){ctx.globalAlpha=settled*(1-faceMix);ctx.fillStyle='#d4ff4f';ctx.beginPath();ctx.arc(w*.5,originY,rr,0,Math.PI*2);ctx.fill();}
+  ctx.globalAlpha=1;
+  if(faceMix>0)window.HAParticleSmile.draw(ctx,w*.5,originY,rr,0,settled*faceMix,originWink,1);
+}
 }
 if(!reduced){
  scrollHint.style.opacity=Math.max(ease(clamp((t-start-1750)/420)),ease(clamp(progress/.06)));
