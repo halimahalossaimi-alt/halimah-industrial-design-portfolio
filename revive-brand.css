@@ -1,0 +1,81 @@
+/* Revive — page-specific identity sourced from Reviv_FINAL_Brandidentity.pdf.
+   All other case studies continue using the shared portfolio stylesheet. */
+@font-face{font-family:Montserrat;src:url('assets/revive-brand/Montserrat_400Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Montserrat;src:url('assets/revive-brand/Montserrat_700Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url('assets/revive-brand/Inter_400Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url('assets/revive-brand/Inter_700Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+
+body.case-study-page.revive-page{
+  --paper:#ebe8e3;--ink:#2b2b2b;--muted:#434e3d;--line:#948c7c;
+  --panel:#d8dacc;--moss:#434e3d;--sage:#b7bf8d;--sand:#948c7c;--charcoal:#2b2b2b;--oat:#ebe8e3;
+  --lime:var(--sage);--yellow:var(--sage);
+  background:var(--oat);color:var(--charcoal);font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+.revive-page h1,.revive-page h2,.revive-page h3,.revive-page .wordmark,.revive-page .case-facts dt,
+.revive-page .site-header.portfolio-header nav a:nth-child(n){font-family:Montserrat,Arial,sans-serif;letter-spacing:0}
+.revive-page .site-header.portfolio-header{border-color:rgba(67,78,61,.35);background:var(--oat)}
+.revive-page .site-header.portfolio-header nav a:nth-child(n){color:var(--moss);font-weight:700;letter-spacing:.025em}
+body.case-study-page.revive-page .site-header.portfolio-header nav a::after{background:var(--moss);height:2px}
+.revive-page .site-header.portfolio-header a:focus-visible,.revive-page a:focus-visible{outline:2px solid var(--moss);outline-offset:5px}
+.revive-page ::selection{background:var(--moss);color:var(--oat)}
+body.revive-page .case-intro{
+  margin-top:clamp(18px,3.5vw,42px);
+  min-height:clamp(520px,64vw,685px);
+  padding:clamp(25px,5vw,78px);
+  gap:clamp(20px,4vw,64px);
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  border-radius:clamp(20px,3vw,40px);
+  overflow:hidden;
+  color:var(--oat);
+  background:linear-gradient(100deg,rgba(43,43,43,.95) 0%,rgba(67,78,61,.93) 35%,rgba(67,78,61,.70) 57%,rgba(235,232,227,.15) 81%),url('assets/revive-brand/revive-water.webp') center/cover no-repeat,var(--moss);
+}
+.revive-page .case-intro-copy{min-width:0}
+.revive-page .case-intro .case-back{font-size:.83rem;color:var(--oat);text-decoration:none;border-bottom:1px solid rgba(235,232,227,.55);min-height:34px}
+.revive-page .case-intro a:focus-visible{outline-color:var(--oat)}
+.revive-page .case-intro h1{width:min(100%,480px);margin:clamp(27px,5vw,64px) 0 24px;line-height:1}
+.revive-page .case-intro h1 img{display:block;width:100%;height:auto}
+.revive-page .case-intro .case-lead{font-family:Montserrat,Arial,sans-serif;color:var(--oat);font-size:clamp(1.1rem,2.2vw,1.85rem);line-height:1.4;max-width:27ch;font-weight:400}
+.revive-page .case-intro .case-facts{color:var(--oat);margin-top:clamp(30px,4vw,48px);gap:12px}
+.revive-page .case-intro .case-facts dt{font-size:.67rem;font-weight:700;color:#d8dfbc;letter-spacing:.035em}
+.revive-page .case-intro .case-facts dd{color:var(--oat);font-size:.9rem}
+.revive-page .case-intro .case-hero{padding:14px 0;overflow:visible}
+.revive-page .case-intro .case-hero .portfolio-sticker{width:min(76%,350px);filter:drop-shadow(0 18px 20px rgba(43,43,43,.23))}
+.revive-page .case-section{border-color:rgba(67,78,61,.23);padding-block:clamp(44px,7vw,92px);gap:clamp(20px,3vw,42px) clamp(32px,6vw,90px)}
+.revive-page .case-intro+.case-section{border:0}
+.revive-page .case-section h2{font-family:Montserrat,Arial,sans-serif;color:var(--moss);font-weight:400;font-size:clamp(1.9rem,3.6vw,3.5rem);line-height:1.13;letter-spacing:-.025em;text-transform:lowercase;max-width:15ch}
+.revive-page .case-section p{color:var(--charcoal);font-size:clamp(1rem,1.45vw,1.14rem);line-height:1.7}
+body.case-study-page.revive-page figure img{border:0;background:rgba(148,140,124,.09);border-radius:clamp(12px,1.7vw,24px)}
+.revive-page .case-detail img{aspect-ratio:auto;max-height:680px}
+.revive-page figcaption{font-size:.85rem;color:var(--moss);line-height:1.5;margin-top:5px}
+.revive-page .case-gallery{gap:clamp(23px,3.2vw,48px);margin-top:0}
+.revive-page .case-gallery img{padding:0}
+.revive-page #case-feedback,.revive-page #case-app{scroll-margin-top:24px}
+.revive-page section[aria-labelledby="case-feedback"],
+.revive-page section[aria-labelledby="case-app"]{background:rgba(183,191,141,.28);border:0;margin-block:clamp(8px,2vw,24px);border-radius:28px;padding:clamp(25px,4.5vw,62px)}
+.revive-page section[aria-labelledby="case-app"]{background:rgba(148,140,124,.13)}
+.revive-page .revive-states{gap:8px;margin:20px 0;align-items:flex-start}
+.revive-page .revive-states li{align-items:center;gap:9px;padding:8px 12px;border-radius:999px;background:var(--oat);color:var(--charcoal);font-size:.79rem;line-height:1.45}
+.revive-page .revive-states li::before{flex:0 0 10px;border:1px solid rgba(43,43,43,.19)}
+.revive-page section[aria-labelledby="case-brand"]{background:var(--moss);color:var(--oat);border:0;border-radius:28px;padding:clamp(25px,4.5vw,62px);margin-block:20px}
+.revive-page section[aria-labelledby="case-brand"] h2,.revive-page section[aria-labelledby="case-brand"] p{color:var(--oat)}
+.revive-page section[aria-labelledby="case-brand"] img{background:var(--moss)}
+.revive-page .revive-palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;text-align:center}
+.revive-page .revive-palette div{background:none;color:var(--oat);padding:3px 0;border:0}
+.revive-page .revive-palette div::before{content:"";display:block;width:min(100%,58px);aspect-ratio:1;border-radius:50%;background:var(--swatch-color);border:1px solid rgba(235,232,227,.42);margin:0 auto 10px}
+.revive-page .revive-palette dt{font:700 .75rem/1.3 Montserrat,Arial,sans-serif}
+.revive-page .revive-palette dd{font-size:.67rem;line-height:1.35;color:var(--oat);overflow-wrap:anywhere}
+.revive-page section[aria-labelledby="case-reflection"]{border:0}
+.revive-page .case-pagination{border-color:rgba(67,78,61,.3);gap:10px}
+.revive-page .case-pagination a{border-radius:999px;background:var(--moss);color:var(--oat);padding:9px 19px;text-decoration:none;font-size:.87rem}
+.revive-page .case-pagination a:hover{background:var(--charcoal)}
+.revive-page .site-footer{border-top:1px solid rgba(67,78,61,.3);color:var(--moss);margin-top:clamp(50px,8vw,100px)}
+@media(max-width:780px){
+  body.revive-page .case-intro{grid-template-columns:minmax(0,1fr);min-height:0;padding:30px 24px 24px;gap:28px;background:linear-gradient(180deg,rgba(43,43,43,.96) 0%,rgba(67,78,61,.91) 47%,rgba(235,232,227,.35) 85%),url('assets/revive-brand/revive-water.webp') center/cover no-repeat,var(--moss)}
+  .revive-page .case-intro h1{width:min(100%,360px);margin:24px 0 18px}
+  .revive-page .case-intro .case-hero{padding:14px 0}
+  .revive-page .case-intro .case-hero .portfolio-sticker{width:min(54%,215px)}
+  .revive-page .case-section h2{max-width:none}
+  .revive-page .revive-palette{gap:9px}
+}
+@media(max-width:420px){.revive-page .revive-palette{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.revive-page .case-pagination{flex-direction:column;align-items:stretch}.revive-page .case-pagination a{justify-content:center}}
