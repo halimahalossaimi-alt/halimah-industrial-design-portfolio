@@ -1,11 +1,11 @@
-/* Autera: project-specific identity adapted from the original Autera brand board. */
+/* Autera — project-specific blue and gray identity. */
 @font-face{font-family:Montserrat;src:url('assets/revive-brand/Montserrat_400Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Montserrat;src:url('assets/revive-brand/Montserrat_700Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:Inter;src:url('assets/revive-brand/Inter_400Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Inter;src:url('assets/revive-brand/Inter_700Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
 body.case-study-page.autera-page{
- --teal:#22363b;--sage:#a8b49a;--taupe:#cbbeac;--cream:#f3f0ea;
- --ink:var(--teal);--paper:var(--cream);--muted:#465653;--line:#b3b5a6;--panel:var(--taupe);
+ --teal:#172838;--sage:#d4e1ee;--taupe:#cbd5df;--cream:#e6e6e6;--autera-blue:#527da8;--hero-ink:#05090e;
+ --ink:var(--teal);--paper:var(--cream);--muted:#344453;--line:#b9c2cb;--panel:var(--taupe);
  --lime:var(--sage);--yellow:var(--sage);background:var(--cream);color:var(--teal);
  font:400 1rem/1.65 Inter,Arial,sans-serif;overflow-x:clip
 }
@@ -19,32 +19,26 @@ body.case-study-page.autera-page .site-header.portfolio-header nav a::after{back
 body.autera-page .case-intro{
  grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);min-height:clamp(490px,51vw,660px);
  padding:clamp(26px,5.3vw,78px);gap:clamp(30px,5vw,80px);margin-top:clamp(18px,3vw,36px);
- background:var(--teal);color:var(--cream);border-radius:6px 6px 36px 6px;
+ background:var(--autera-blue);color:var(--hero-ink);border-radius:6px 6px 36px 6px;
 }
 .autera-page .case-intro-copy{min-width:0;align-self:center}
-.autera-page .case-intro .case-back{font-size:.82rem;color:var(--cream);text-decoration:none;border-bottom:1px solid var(--sage);min-height:36px}
-.autera-page .case-intro a:focus-visible{outline-color:var(--cream)}
-.autera-page .case-intro h1{width:min(100%,510px);margin:clamp(28px,5vw,57px) 0 26px}
+.autera-page .case-intro .case-back{font-size:.82rem;color:var(--hero-ink);text-decoration:none;border-bottom:1px solid var(--hero-ink);min-height:36px}
+.autera-page .case-intro a:focus-visible{outline-color:var(--hero-ink)}
+.autera-page .case-intro h1{width:min(100%,420px);margin:clamp(28px,5vw,57px) 0 8px}
 .autera-page .case-intro h1 img{display:block;width:100%;height:auto}
-.autera-page .case-intro .case-lead{font-family:Montserrat,Arial,sans-serif;font-size:clamp(1.13rem,2.25vw,1.8rem);line-height:1.45;color:var(--cream);max-width:28ch}
+.autera-page .case-intro .case-lead{font-family:Montserrat,Arial,sans-serif;font-size:clamp(1.5rem,2.25vw,1.8rem);line-height:1.45;color:#fff;max-width:28ch}
 .autera-page .case-facts{gap:12px;margin-top:clamp(26px,4vw,42px)}
-.autera-page .case-facts dt{font-weight:700;font-size:.68rem;letter-spacing:.06em;color:var(--sage)}
-.autera-page .case-facts dd{font-size:.9rem;color:var(--cream)}
-.autera-page .case-intro .case-hero{
- position:relative;min-height:clamp(280px,34vw,440px);width:100%;
- background:linear-gradient(150deg,var(--cream) 0%,#e0d8cb 55%,var(--taupe) 100%);
- border-radius:50% 50% 7px 7px / 27% 27% 7px 7px;overflow:hidden;
- padding:clamp(25px,4vw,60px) clamp(14px,2.5vw,35px);
-}
-.autera-page .case-hero .portfolio-sticker{width:min(100%,460px);filter:drop-shadow(0 12px 15px rgba(34,54,59,.18))}
+.autera-page .case-facts dt{font-weight:700;font-size:.68rem;letter-spacing:.06em;color:var(--hero-ink)}
+.autera-page .case-facts dd{font-size:.9rem;color:var(--hero-ink)}
+/* The hero image uses the original portfolio sticker styling and sizing. */
 .autera-page .case-section{border-color:rgba(34,54,59,.19);padding-block:clamp(44px,7.2vw,96px);gap:clamp(22px,3vw,40px) clamp(32px,6vw,86px)}
 .autera-page .case-section h2{font-size:clamp(2rem,3.8vw,3.6rem);font-weight:400;letter-spacing:-.035em;line-height:1.13;color:var(--teal);max-width:17ch}
 .autera-page .case-section p{font-size:clamp(1rem,1.45vw,1.15rem);line-height:1.8;color:var(--muted)}
 body.case-study-page.autera-page figure img{background:var(--cream);border:0;border-radius:4px 4px 25px 4px}
 .autera-page .case-gallery{gap:clamp(18px,3vw,34px);margin-top:12px}
-.autera-page .case-gallery figure{padding:12px;background:#e9e3d9;border-radius:5px 5px 28px 5px}
+.autera-page .case-gallery figure{padding:12px;background:#f1f1f1;border-radius:5px 5px 28px 5px}
 .autera-page figcaption{color:var(--muted);font-size:.83rem;line-height:1.6;padding:10px 2px 3px;margin-top:0}
-.autera-page section[aria-labelledby="case-detail"]{background:#e3ded3;border:0;border-radius:6px 6px 36px 6px;padding:clamp(26px,5vw,65px);margin-block:12px 22px}
+.autera-page section[aria-labelledby="case-detail"]{background:#dbe2e9;border:0;border-radius:6px 6px 36px 6px;padding:clamp(26px,5vw,65px);margin-block:12px 22px}
 .autera-page section[aria-labelledby="case-detail"] .case-detail img{border-radius:5px 5px 20px 5px;aspect-ratio:16/9}
 .autera-page section[aria-labelledby="case-reflection"]{background:var(--teal);color:var(--cream);border:0;border-radius:6px 6px 32px 6px;padding:clamp(27px,5vw,65px);margin-top:clamp(32px,5vw,60px);margin-bottom:clamp(32px,5vw,60px)}
 .autera-page section[aria-labelledby="case-reflection"] h2{color:var(--cream)}
@@ -62,9 +56,7 @@ body.case-study-page.autera-page figure img{background:var(--cream);border:0;bor
 .autera-page .site-footer{border-top:1px solid rgba(34,54,59,.25);margin-top:clamp(50px,8vw,100px)}
 @media(max-width:780px){
  body.autera-page .case-intro{grid-template-columns:minmax(0,1fr);min-height:0;padding:28px 24px 24px;gap:24px}
- .autera-page .case-intro h1{width:min(100%,440px);margin:25px 0 20px}
- .autera-page .case-intro .case-hero{min-height:0;padding:35px 12px 26px}
- .autera-page .case-hero .portfolio-sticker{width:min(94%,380px)}
+ .autera-page .case-intro h1{width:min(100%,350px);margin:25px 0 8px}
  .autera-page .case-section h2{max-width:none}
  .autera-page .autera-index{gap:4px;padding:8px 2px}
  .autera-page .autera-index a{flex:0 0 auto;padding-inline:13px;font-size:.72rem}
@@ -72,3 +64,24 @@ body.case-study-page.autera-page figure img{background:var(--cream);border:0;bor
 }
 @media(max-width:420px){.autera-page .case-pagination{flex-direction:column;align-items:stretch}.autera-page .case-pagination a{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.autera-page .autera-index a{transition:none}}
+
+.autera-page .autera-tagline{color:var(--hero-ink);font:700 .68rem/1.6 Montserrat,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;margin:0 0 26px}
+.autera-page .autera-copy{display:grid;gap:20px}
+.autera-page .autera-copy .autera-question{font-weight:700;color:var(--ink);font-size:clamp(1.15rem,2vw,1.45rem)}
+.autera-page .autera-feature-layout{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.autera-page .autera-feature-layout .autera-overhead img{aspect-ratio:auto;display:block}
+.autera-page .autera-features{margin:0;padding:0;list-style:none;counter-reset:feature;display:grid;gap:12px}
+.autera-page .autera-features li{counter-increment:feature;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:4px 12px;padding:8px 0 12px;border-bottom:1px solid var(--line)}
+.autera-page .autera-features li::before{content:counter(feature);grid-row:span 2;background:var(--teal);color:white;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;font:700 .8rem Inter,Arial,sans-serif}
+.autera-page .autera-features h3{font-size:1rem;margin:0;line-height:1.5;font-weight:700}
+.autera-page .autera-features p{font-size:.92rem;line-height:1.55;margin:0}
+.autera-page .autera-comparison{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,3vw,34px)}
+.autera-page .autera-comparison figure img{aspect-ratio:16/10;object-fit:cover}
+.autera-page .autera-comparison-col{background:#f2f2f2;border-radius:6px;padding:clamp(17px,3vw,34px)}
+.autera-page .autera-proposed{background:#dbe2e9}
+.autera-page .autera-comparison-col h3{font-size:clamp(1.18rem,2.3vw,1.6rem);font-weight:700;margin:0 0 22px;line-height:1.3}
+.autera-page .autera-comparison-col dl{margin:0;display:grid;gap:5px}
+.autera-page .autera-comparison-col dt{font-weight:700;font-size:.96rem}
+.autera-page .autera-comparison-col dd{margin:0 0 15px;color:var(--muted);font-size:.95rem;line-height:1.6}
+@media(max-width:780px){.autera-page .autera-feature-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.autera-page .autera-comparison{grid-template-columns:1fr}.autera-page .autera-comparison figure:first-child{order:0}.autera-page .autera-comparison-col:not(.autera-proposed){order:1}.autera-page .autera-comparison figure:nth-child(2){order:2}.autera-page .autera-proposed{order:3}}
