@@ -206,62 +206,16 @@ header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
 .scroll-hint i{height:50px;flex:none}
 @media(max-width:700px){.scroll-hint{bottom:calc(66px + var(--hint-lift,0px));gap:14px}.scroll-hint i{height:38px}}
 
-
-/* White gallery palette — sampled directly from Halimah's reference swatches. */
+/* Keep the selected neutral gallery palette; return to the earlier project layout. */
 :root{--paper:#FFFFFF;--panel:#F9F9F9;--line:#E6E6E6}
 .hero-sticky{background:linear-gradient(rgba(20,26,23,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,23,.035) 1px,transparent 1px),var(--panel);background-size:72px 72px}
 header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
-
-/* Gallery walkthrough: the product approaches, holds in view, then moves past
-   the camera. Keep the text, guide markers and case-study links independently
-   readable and aligned, rather than scaling the whole sticky stage. */
-@media(prefers-reduced-motion:no-preference){
-  .project{height:190svh}
-  .project-visual>model-viewer,.project-visual>img,.project-visual>video{
-    transform:translate3d(0,var(--project-depth-y,0px),0) scale(var(--project-depth,1));
-    transform-origin:50% 50%;
-    transition:none;
-  }
-  .project-visual>img,.project-visual>video{
-    transform:translate3d(0,var(--project-depth-y,0px),0) rotateY(var(--rotation,0deg)) scale(var(--project-depth,1));
-  }
-  @media(max-width:700px){.project{height:165svh}}
-}
-@media(prefers-reduced-motion:reduce){
-  .project-visual>model-viewer,.project-visual>img,.project-visual>video{transform:none}
-}
-
-
-/* Enter the full gallery composition; the neon milestone remains fixed to its
-   untransformed heading box, while the type inside approaches with the model. */
-.project-title-text{display:inline-block}
-.fero-scene-backdrop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:var(--fero-video-alpha,0);mask-image:linear-gradient(90deg,transparent 0%,#0008 28%,#000 62%)}
-.fero-scene-backdrop::before{
-  content:"";position:absolute;inset:0;background:url("../assets/fero-process/scooter-render.webp?v=current-3") center/cover no-repeat;
-  filter:grayscale(1);transform:scale(var(--fero-backdrop-depth,1));transform-origin:60% 50%;transition:opacity .5s;
-}
-.fero-ride-video{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
-  filter:grayscale(1);opacity:0;transition:opacity .5s;transform:scale(var(--fero-backdrop-depth,1));transform-origin:60% 50%;
-}
-.fero-scene-backdrop.video-ready::before{opacity:0}
-.fero-scene-backdrop.video-ready .fero-ride-video{opacity:1}
+/* Atmospheric background video: independently stacked beneath the product and text. */
+.project-stage{isolation:isolate}
+.project-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.12;mask-image:linear-gradient(90deg,#0003 0%,#0008 35%,#000 70%)}
+.atmosphere-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1);opacity:0;transition:opacity .6s ease}
+.project-atmosphere.video-ready .atmosphere-video{opacity:1}
 .project-visual,.chapter-meta{z-index:1}
-@media(prefers-reduced-motion:no-preference){
-  .project-stage{background-size:var(--scene-grid,72px) var(--scene-grid,72px)}
-  .project-info>.kicker,.project-info>p:not(.kicker),.project-info>a,.project-title-text{
-    transform:scale(var(--scene-scale,1));transform-origin:left center;
-  }
-  .project-info>.kicker{transform:translateY(var(--scene-gap,0px)) scale(var(--scene-scale,1))}
-  .project-info>p:not(.kicker),.project-info>a{transform:translateY(calc(-1 * var(--scene-gap,0px))) scale(var(--scene-scale,1))}
-  .project-visual>model-viewer,.project-visual>img,.project-visual>video{opacity:var(--scene-visibility,1)}
-  .project-info>.kicker,.project-info>p:not(.kicker),.project-info>a,.project-title-text{opacity:var(--scene-visibility,1)}
-}
-@media(max-width:700px){
-  .fero-scene-backdrop{mask-image:linear-gradient(180deg,#000 0%,#000a 45%,transparent 78%)}
-}
-@media(prefers-reduced-motion:reduce){
-  .fero-scene-backdrop{opacity:.12}
-  .fero-scene-backdrop::before{opacity:1;transform:none}
-  .fero-scene-backdrop .fero-ride-video{display:none}
-}
+.project-info{z-index:2}
+@media(max-width:700px){.project-atmosphere{mask-image:linear-gradient(180deg,#000 0%,#0009 45%,#0002 90%);opacity:.1}}
+@media(prefers-reduced-motion:reduce){.project-atmosphere{display:none}}
