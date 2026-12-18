@@ -79,3 +79,26 @@ body.case-study-page.revive-page figure img{border:0;background:rgba(148,140,124
   .revive-page .revive-palette{gap:9px}
 }
 @media(max-width:420px){.revive-page .revive-palette{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.revive-page .case-pagination{flex-direction:column;align-items:stretch}.revive-page .case-pagination a{justify-content:center}}
+
+/* Revive's in-page navigation stays available during the case study. */
+body.case-study-page.revive-page{overflow-x:clip}
+.revive-page .revive-index{
+  position:sticky;top:0;z-index:35;display:flex;align-items:center;gap:6px;
+  margin-top:clamp(16px,3vw,32px);padding:10px 3px;
+  overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;
+  background:var(--oat);border-bottom:1px solid rgba(67,78,61,.28);
+  -webkit-overflow-scrolling:touch;
+}
+.revive-page .revive-index a{
+  display:flex;align-items:center;justify-content:center;flex:1 0 auto;
+  min-height:44px;padding:9px clamp(10px,1.1vw,17px);border-radius:999px;
+  color:var(--moss);font:700 .74rem/1.25 Montserrat,Arial,sans-serif;
+  text-decoration:none;white-space:nowrap;transition:background .2s,color .2s;
+}
+.revive-page .revive-index a:hover,.revive-page .revive-index a:focus-visible{background:var(--sage);color:var(--charcoal)}
+.revive-page .revive-index a[aria-current="location"]{background:var(--moss);color:var(--oat)}
+.revive-page .revive-index a:focus-visible{outline-offset:-3px}
+.revive-page .case-section h2[id]{scroll-margin-top:100px}
+.revive-page .revive-index+.case-section{border-top:0}
+@media(max-width:780px){.revive-page .revive-index{gap:5px;padding:8px 2px}.revive-page .revive-index a{flex:0 0 auto;padding-inline:14px;font-size:.72rem}.revive-page .case-section h2[id]{scroll-margin-top:90px}}
+@media(prefers-reduced-motion:reduce){.revive-page .revive-index a{transition:none}}

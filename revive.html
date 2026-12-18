@@ -76,7 +76,7 @@
       font-size: .8rem;
     }
   </style>
-  <link rel="stylesheet" href="revive-brand.css?v=identity-1">
+  <link rel="stylesheet" href="revive-brand.css?v=section-nav-1">
 </head>
 <body id="top" class="case-study-page revive-page">
   <header class="site-header portfolio-header">
@@ -105,6 +105,18 @@
         </div>
         <div class="case-hero"><div class="portfolio-sticker portfolio-sticker--revive portfolio-sticker--masked"><img src="assets/portfolio/revive-intro.webp" width="2048" height="1152" alt="Revive plant care system with a clear chamber and glowing green ring" decoding="async"></div></div>
       </section>
+
+      <nav class="revive-index" aria-label="Revive case study sections">
+        <a href="#case-brief">Brief</a>
+        <a href="#case-detail">How it works</a>
+        <a href="#case-feedback">Care cues</a>
+        <a href="#case-app">App</a>
+        <a href="#case-process">Development</a>
+        <a href="#case-prototypes">Prototypes</a>
+        <a href="#case-renders">Renders</a>
+        <a href="#case-brand">Brand identity</a>
+        <a href="#case-reflection">Reflection</a>
+      </nav>
 
       <section class="case-section" aria-labelledby="case-brief">
         <h2 id="case-brief">Design brief</h2>
@@ -256,5 +268,34 @@
     <p>Industrial Designer</p>
     <a href="#top">Back to top ↑</a>
   </footer>
+<script>
+(() => {
+  const nav = document.querySelector('.revive-index');
+  const links = Array.from(nav.querySelectorAll('a'));
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  let active = -1, pending = false;
+  function update() {
+    pending = false;
+    const line = Math.max(0,nav.getBoundingClientRect().bottom) + 88;
+    let next = 0;
+    sections.forEach((section,i) => { if (section.getBoundingClientRect().top <= line) next = i; });
+    if (next === active) return;
+    active = next;
+    links.forEach((link,i) => i === active ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+    const selected = links[active];
+    if (nav.getBoundingClientRect().top <= 2) {
+      const box = selected.getBoundingClientRect(), rail = nav.getBoundingClientRect();
+      if (box.left < rail.left + 8 || box.right > rail.right - 8) {
+        nav.scrollLeft += box.left - rail.left - (rail.width - box.width) / 2;
+      }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('load',schedule);
+  update();
+})();
+</script>
 </body>
 </html>
