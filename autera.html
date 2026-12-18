@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="portfolio-nav.css">
   <link rel="stylesheet" href="portfolio-stickers.css">
   <link rel="stylesheet" href="case-study.css?v=modern-gallery">
+  <link rel="stylesheet" href="autera-brand.css?v=identity-1">
 </head>
-<body id="top" class="case-study-page">
+<body id="top" class="case-study-page autera-page">
   <header class="site-header portfolio-header">
     <a class="wordmark" href="index.html">Halimah Alossaimi</a>
     <nav aria-label="Primary navigation">
@@ -27,7 +28,7 @@
       <section class="case-intro">
         <div class="case-intro-copy">
           <a class="case-back" href="index.html#projects">← All projects</a>
-          <h1 id="case-title">Autera</h1>
+          <h1 id="case-title"><img src="assets/autera-brand/autera-lockup.webp" width="522" height="156" alt="Autera — Comfort. Control. Certainty." decoding="async"></h1>
           <p class="case-lead">A semi-private treatment pod concept built around patient comfort, privacy, and room for a caregiver.</p>
           <dl class="case-facts">
             <div><dt>Role</dt><dd>Industrial designer</dd></div>
@@ -37,6 +38,13 @@
         </div>
         <div class="case-hero"><div class="portfolio-sticker portfolio-sticker--autera portfolio-sticker--masked"><img src="assets/portfolio/autera-intro.webp" width="2048" height="1152" alt="Autera pod viewed from the front with a blue recliner, IV stand, and warm lighting" decoding="async"></div></div>
       </section>
+
+      <nav class="autera-index" aria-label="Autera case study sections">
+        <a href="#case-brief">Brief</a>
+        <a href="#case-process">Development</a>
+        <a href="#case-detail">Patient &amp; caregiver</a>
+        <a href="#case-reflection">Reflection</a>
+      </nav>
 
       <section class="case-section" aria-labelledby="case-brief">
         <h2 id="case-brief">Design brief</h2>
@@ -83,5 +91,14 @@
     <p>Industrial Designer</p>
     <a href="#top">Back to top ↑</a>
   </footer>
+<script>
+(() => {
+ const nav=document.querySelector('.autera-index'),links=[...nav.querySelectorAll('a')],heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+ let previous=-1,pending=false;
+ function update(){pending=false;let i=0;const line=Math.max(0,nav.getBoundingClientRect().bottom)+88;heads.forEach((head,n)=>{if(head.getBoundingClientRect().top<=line)i=n});if(i===previous)return;previous=i;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));const b=links[i].getBoundingClientRect(),r=nav.getBoundingClientRect();if(r.top<=2&&(b.left<r.left||b.right>r.right))nav.scrollLeft+=b.left-r.left-(r.width-b.width)/2}
+ const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);update();
+})();
+</script>
 </body>
 </html>
