@@ -7,7 +7,7 @@ const projects=[
 {name:'Solvo',url:'solvo.html',tag:'Furniture & recreation',desc:'A packable lounge chair concept for moving between shore and water.',image:'assets/portfolio/solvo-intro.webp',model:'assets/portfolio/solvo.glb?v=render-match-3',bg:'#F9F9F9',fg:'#283a2d'}
 ];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelector('#projects-list').innerHTML=projects.map((p,i)=>`<section class="project" aria-label="${p.name}" style="--bg:${p.bg};--prior-bg:${i?projects[i-1].bg:"var(--paper)"};--fg:var(--ink)"><div class="project-stage"><div class="chapter-meta">${i+1} / ${projects.length}</div><div class="project-info"><p class="kicker">${p.tag}</p><h3>${p.name}</h3><p>${p.desc}</p><a href="${caseBase+p.url}">View project</a></div><div class="project-visual">${p.model?`<model-viewer src="${p.model}" poster="${p.image}" alt="Interactive 3D model of ${p.name}" camera-orbit="-35deg 72deg 105%" interaction-prompt="none" shadow-intensity="${p.shadow??.9}" exposure="${p.exposure??1.1}" loading="${p.lazy?'lazy':'eager'}" disable-zoom></model-viewer>`:p.video?`<video src="${p.video}" poster="${p.image}" muted playsinline preload="metadata" aria-label="Solvo design animation"></video>`:`<img src="${p.image}" alt="${p.name} product rendering" loading="lazy">`}<div class="project-note">${p.model?'Scroll-controlled 3D':p.video?'Scroll-controlled render animation':'Render preview'}</div></div><div class="project-rail"><i></i></div></div></section>`).join('');
+document.querySelector('#projects-list').innerHTML=projects.map((p,i)=>`<section class="project" aria-label="${p.name}" style="--bg:${p.bg};--prior-bg:${i?projects[i-1].bg:"var(--paper)"};--fg:var(--ink)"><div class="project-stage">${i===0?'<div class="fero-scene-backdrop" aria-hidden="true"></div>':''}<div class="chapter-meta">${i+1} / ${projects.length}</div><div class="project-info"><p class="kicker">${p.tag}</p><h3><span class="project-title-text">${p.name}</span></h3><p>${p.desc}</p><a href="${caseBase+p.url}">View project</a></div><div class="project-visual">${p.model?`<model-viewer src="${p.model}" poster="${p.image}" alt="Interactive 3D model of ${p.name}" camera-orbit="-35deg 72deg 105%" interaction-prompt="none" shadow-intensity="${p.shadow??.9}" exposure="${p.exposure??1.1}" loading="${p.lazy?'lazy':'eager'}" disable-zoom></model-viewer>`:p.video?`<video src="${p.video}" poster="${p.image}" muted playsinline preload="metadata" aria-label="Solvo design animation"></video>`:`<img src="${p.image}" alt="${p.name} product rendering" loading="lazy">`}<div class="project-note">${p.model?'Scroll-controlled 3D':p.video?'Scroll-controlled render animation':'Render preview'}</div></div><div class="project-rail"><i></i></div></div></section>`).join('');
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),ease=n=>n*n*(3-2*n);
 const canvas=document.querySelector('#particles'),ctx=canvas.getContext('2d');
 const hero=document.querySelector('.hero'),title=document.querySelector('.hero-title');
@@ -60,16 +60,24 @@ if(!reduced){
  titleLines.forEach((line,i)=>{const reveal=ease(clamp((progress-.14-i*.045)/.16));line.style.opacity=reveal;line.style.transform='translateY('+((1-reveal)*34)+'px)';});
  heroSticky.style.setProperty('--hero-flow',flow);heroSticky.classList.toggle('has-flow',progress>.65);canvas.style.opacity=1;
 }else{canvas.style.transform='scale(.7) translateY(-15%)';}
-if(lastScroll!==y){connectors.forEach(connector=>{const c=connector.getBoundingClientRect();connector.style.setProperty('--line-p',clamp((hh-c.top)/Math.max(1,c.height)))});const ar=about.getBoundingClientRect();about.style.setProperty('--frame-p',clamp((hh-ar.top)/Math.max(1,ar.height)));sections.forEach((s,i)=>{let r=s.getBoundingClientRect();if(r.bottom<0||r.top>hh)return;let p=clamp(-r.top/Math.max(1,r.height-hh));let v=s.querySelector('.project-stage');v.style.setProperty('--progress',p);v.style.setProperty('--arrival',clamp((hh-r.top)/(hh*.85))*100+'%');if(!reduced){// Camera-like depth cue starts before the sticky chapter locks into place.
+if(lastScroll!==y){connectors.forEach(connector=>{const c=connector.getBoundingClientRect();connector.style.setProperty('--line-p',clamp((hh-c.top)/Math.max(1,c.height)))});const ar=about.getBoundingClientRect();about.style.setProperty('--frame-p',clamp((hh-ar.top)/Math.max(1,ar.height)));sections.forEach((s,i)=>{let r=s.getBoundingClientRect();if(r.bottom<0||r.top>hh)return;let p=clamp(-r.top/Math.max(1,r.height-hh));let v=s.querySelector('.project-stage');v.style.setProperty('--progress',p);v.style.setProperty('--arrival',clamp((hh-r.top)/(hh*.85))*100+'%');if(!reduced){// Ease the complete composition toward the viewer, hold, then continue on.
 const travel=Math.max(1,r.height-hh),phone=innerWidth<=700;
-const approach=ease(clamp((hh*.65-r.top)/(hh*.65+travel*.16)));
+const approach=ease(clamp((hh*.85-r.top)/(hh*.85+travel*.29)));
 const depart=ease(clamp((p-.72)/.28));
-const explore=clamp((p-.12)/.76);
-const startScale=phone?.88:.76,holdScale=phone?1.015:1.035;
-const depth=startScale+(holdScale-startScale)*approach+(phone?.025:.09)*depart;
+const explore=clamp((p-.18)/.72);
+const sceneScale=(phone?.9:.80)+(phone?.10:.24)*approach+(phone?.015:.035)*depart;
+const depth=(phone?.86:.68)+(phone?.165:.37)*approach+(phone?.025:.075)*depart;
+v.style.setProperty('--scene-scale',sceneScale.toFixed(4));
+v.style.setProperty('--scene-gap',((1-approach)*(phone?4:13)).toFixed(2)+'px');
+v.style.setProperty('--scene-grid',(72*sceneScale).toFixed(2)+'px');
 v.style.setProperty('--project-depth',depth.toFixed(4));
-v.style.setProperty('--project-depth-y',((1-approach)*(phone?18:44)-depart*(phone?8:22)).toFixed(2)+'px');
+v.style.setProperty('--project-depth-y',((1-approach)*(phone?20:52)-depart*(phone?10:25)).toFixed(2)+'px');
+v.style.setProperty('--scene-visibility',(1-.14*depart).toFixed(3));
+const backdropBlend=ease(clamp((p-.22)/.40));
+v.style.setProperty('--fero-render-alpha',(.20*approach*(1-backdropBlend)*(1-.55*depart)).toFixed(3));
+v.style.setProperty('--fero-prototype-alpha',(.12*approach*backdropBlend*(1-.55*depart)).toFixed(3));
+v.style.setProperty('--fero-backdrop-depth',(1+.10*approach+.08*depart).toFixed(4));
 v.style.setProperty('--rotation',(-9+18*explore)+'deg');
-// A restrained product pose: turn slightly toward the camera, hold, then settle.
+// Pose, don't spin: a 30-degree arc, a hold, and a gentle return.
 const pose=ease(clamp(explore/.48)),settle=ease(clamp((explore-.72)/.28));
 const m=s.querySelector('model-viewer');if(m)m.cameraOrbit=(-35+30*pose-12*settle)+'deg '+(72-3*pose+settle)+'deg 105%';const video=s.querySelector('video');if(video&&Number.isFinite(video.duration)&&!video.seeking){const at=Math.min(video.duration-.04,p*video.duration);if(Math.abs(video.currentTime-at)>.12)video.currentTime=at;}}});const tl=timeline.getBoundingClientRect();timeline.style.setProperty('--edu',clamp((hh*.86-tl.top)/Math.max(1,tl.height)));let active='home';for(const id of ['home','about','projects','education','contact'])if(document.getElementById(id).getBoundingClientRect().top<hh*.42)active=id;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active));lastScroll=y;}requestAnimationFrame(frame)}requestAnimationFrame(frame);
