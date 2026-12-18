@@ -235,13 +235,17 @@ header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
 /* Enter the full gallery composition; the neon milestone remains fixed to its
    untransformed heading box, while the type inside approaches with the model. */
 .project-title-text{display:inline-block}
-.fero-scene-backdrop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(90deg,transparent 0%,#0008 28%,#000 62%)}
-.fero-scene-backdrop::before,.fero-scene-backdrop::after{
-  content:"";position:absolute;inset:0;background-size:cover;background-position:center;
-  filter:grayscale(.8);transform:scale(var(--fero-backdrop-depth,1));transform-origin:60% 50%;
+.fero-scene-backdrop{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:var(--fero-video-alpha,0);mask-image:linear-gradient(90deg,transparent 0%,#0008 28%,#000 62%)}
+.fero-scene-backdrop::before{
+  content:"";position:absolute;inset:0;background:url("../assets/fero-process/scooter-render.webp?v=current-3") center/cover no-repeat;
+  filter:grayscale(1);transform:scale(var(--fero-backdrop-depth,1));transform-origin:60% 50%;transition:opacity .5s;
 }
-.fero-scene-backdrop::before{background-image:url("../assets/fero-process/scooter-render.webp?v=current-3");opacity:var(--fero-render-alpha,0)}
-.fero-scene-backdrop::after{background-image:url("../assets/fero-process/prototype-scooter.webp?v=current-3");opacity:var(--fero-prototype-alpha,0);background-position:65% center}
+.fero-ride-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  filter:grayscale(1);opacity:0;transition:opacity .5s;transform:scale(var(--fero-backdrop-depth,1));transform-origin:60% 50%;
+}
+.fero-scene-backdrop.video-ready::before{opacity:0}
+.fero-scene-backdrop.video-ready .fero-ride-video{opacity:1}
 .project-visual,.chapter-meta{z-index:1}
 @media(prefers-reduced-motion:no-preference){
   .project-stage{background-size:var(--scene-grid,72px) var(--scene-grid,72px)}
@@ -257,6 +261,7 @@ header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
   .fero-scene-backdrop{mask-image:linear-gradient(180deg,#000 0%,#000a 45%,transparent 78%)}
 }
 @media(prefers-reduced-motion:reduce){
-  .fero-scene-backdrop::before{opacity:.12;transform:none}
-  .fero-scene-backdrop::after{opacity:0;transform:none}
+  .fero-scene-backdrop{opacity:.12}
+  .fero-scene-backdrop::before{opacity:1;transform:none}
+  .fero-scene-backdrop .fero-ride-video{display:none}
 }
