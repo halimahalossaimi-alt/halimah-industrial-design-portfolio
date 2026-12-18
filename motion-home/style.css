@@ -200,3 +200,8 @@ header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
 .wordmark .brand-smile{display:block;flex:none;width:25px;height:25px;pointer-events:none}
 
 @media(min-width:701px){header{padding-block:20px}}
+
+/* Raise the hero scroll cue after the portrait scatters; reserve the full smile diameter. */
+.scroll-hint{bottom:calc(28px + var(--hint-lift,0px));gap:16px}
+.scroll-hint i{height:50px;flex:none}
+@media(max-width:700px){.scroll-hint{bottom:calc(66px + var(--hint-lift,0px));gap:14px}.scroll-hint i{height:38px}}
