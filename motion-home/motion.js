@@ -7,7 +7,7 @@ const projects=[
 {name:'Solvo',url:'solvo.html',tag:'Furniture & recreation',desc:'A packable lounge chair concept for moving between shore and water.',image:'assets/portfolio/solvo-intro.webp',model:'assets/portfolio/solvo.glb?v=render-match-3',bg:'#F9F9F9',fg:'#283a2d'}
 ];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelector('#projects-list').innerHTML=projects.map((p,i)=>`<section class="project" aria-label="${p.name}" style="--bg:${p.bg};--prior-bg:${i?projects[i-1].bg:"var(--paper)"};--fg:var(--ink)"><div class="project-stage">${i===0?'<div class="fero-scene-backdrop" aria-hidden="true"></div>':''}<div class="chapter-meta">${i+1} / ${projects.length}</div><div class="project-info"><p class="kicker">${p.tag}</p><h3><span class="project-title-text">${p.name}</span></h3><p>${p.desc}</p><a href="${caseBase+p.url}">View project</a></div><div class="project-visual">${p.model?`<model-viewer src="${p.model}" poster="${p.image}" alt="Interactive 3D model of ${p.name}" camera-orbit="-35deg 72deg 105%" interaction-prompt="none" shadow-intensity="${p.shadow??.9}" exposure="${p.exposure??1.1}" loading="${p.lazy?'lazy':'eager'}" disable-zoom></model-viewer>`:p.video?`<video src="${p.video}" poster="${p.image}" muted playsinline preload="metadata" aria-label="Solvo design animation"></video>`:`<img src="${p.image}" alt="${p.name} product rendering" loading="lazy">`}<div class="project-note">${p.model?'Scroll-controlled 3D':p.video?'Scroll-controlled render animation':'Render preview'}</div></div><div class="project-rail"><i></i></div></div></section>`).join('');
+document.querySelector('#projects-list').innerHTML=projects.map((p,i)=>`<section class="project" aria-label="${p.name}" style="--bg:${p.bg};--prior-bg:${i?projects[i-1].bg:"var(--paper)"};--fg:var(--ink)"><div class="project-stage">${i===0?'<div class="fero-scene-backdrop" aria-hidden="true"><video class="fero-ride-video" data-src="https://videos.pexels.com/video-files/5321794/5321794-uhd_2560_1440_25fps.mp4" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video></div>':''}<div class="chapter-meta">${i+1} / ${projects.length}</div><div class="project-info"><p class="kicker">${p.tag}</p><h3><span class="project-title-text">${p.name}</span></h3><p>${p.desc}</p><a href="${caseBase+p.url}">View project</a></div><div class="project-visual">${p.model?`<model-viewer src="${p.model}" poster="${p.image}" alt="Interactive 3D model of ${p.name}" camera-orbit="-35deg 72deg 105%" interaction-prompt="none" shadow-intensity="${p.shadow??.9}" exposure="${p.exposure??1.1}" loading="${p.lazy?'lazy':'eager'}" disable-zoom></model-viewer>`:p.video?`<video src="${p.video}" poster="${p.image}" muted playsinline preload="metadata" aria-label="Solvo design animation"></video>`:`<img src="${p.image}" alt="${p.name} product rendering" loading="lazy">`}<div class="project-note">${p.model?'Scroll-controlled 3D':p.video?'Scroll-controlled render animation':'Render preview'}</div></div><div class="project-rail"><i></i></div></div></section>`).join('');
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),ease=n=>n*n*(3-2*n);
 const canvas=document.querySelector('#particles'),ctx=canvas.getContext('2d');
 const hero=document.querySelector('.hero'),title=document.querySelector('.hero-title');
@@ -73,11 +73,30 @@ v.style.setProperty('--scene-grid',(72*sceneScale).toFixed(2)+'px');
 v.style.setProperty('--project-depth',depth.toFixed(4));
 v.style.setProperty('--project-depth-y',((1-approach)*(phone?20:52)-depart*(phone?10:25)).toFixed(2)+'px');
 v.style.setProperty('--scene-visibility',(1-.14*depart).toFixed(3));
-const backdropBlend=ease(clamp((p-.22)/.40));
-v.style.setProperty('--fero-render-alpha',(.20*approach*(1-backdropBlend)*(1-.55*depart)).toFixed(3));
-v.style.setProperty('--fero-prototype-alpha',(.12*approach*backdropBlend*(1-.55*depart)).toFixed(3));
+v.style.setProperty('--fero-video-alpha',(.19*approach*(1-.55*depart)).toFixed(3));
 v.style.setProperty('--fero-backdrop-depth',(1+.10*approach+.08*depart).toFixed(4));
 v.style.setProperty('--rotation',(-9+18*explore)+'deg');
 // Pose, don't spin: a 30-degree arc, a hold, and a gentle return.
 const pose=ease(clamp(explore/.48)),settle=ease(clamp((explore-.72)/.28));
-const m=s.querySelector('model-viewer');if(m)m.cameraOrbit=(-35+30*pose-12*settle)+'deg '+(72-3*pose+settle)+'deg 105%';const video=s.querySelector('video');if(video&&Number.isFinite(video.duration)&&!video.seeking){const at=Math.min(video.duration-.04,p*video.duration);if(Math.abs(video.currentTime-at)>.12)video.currentTime=at;}}});const tl=timeline.getBoundingClientRect();timeline.style.setProperty('--edu',clamp((hh*.86-tl.top)/Math.max(1,tl.height)));let active='home';for(const id of ['home','about','projects','education','contact'])if(document.getElementById(id).getBoundingClientRect().top<hh*.42)active=id;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active));lastScroll=y;}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+const m=s.querySelector('model-viewer');if(m)m.cameraOrbit=(-35+30*pose-12*settle)+'deg '+(72-3*pose+settle)+'deg 105%';const video=s.querySelector('.project-visual>video');if(video&&Number.isFinite(video.duration)&&!video.seeking){const at=Math.min(video.duration-.04,p*video.duration);if(Math.abs(video.currentTime-at)>.12)video.currentTime=at;}}});const tl=timeline.getBoundingClientRect();timeline.style.setProperty('--edu',clamp((hh*.86-tl.top)/Math.max(1,tl.height)));let active='home';for(const id of ['home','about','projects','education','contact'])if(document.getElementById(id).getBoundingClientRect().top<hh*.42)active=id;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active));lastScroll=y;}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+
+
+// Scooter context clip by Theo Decker, Pexels video 5321794.
+// Lazy-load only the Ferō backdrop; never run it outside the visible chapter.
+(() => {
+  const video=document.querySelector('.fero-ride-video');
+  if(!video)return;
+  const section=video.closest('.project');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false;
+  function sync(){
+    if(!visible||document.hidden||motion.matches){video.pause();return;}
+    if(!video.src){video.src=video.dataset.src;video.muted=true;video.playbackRate=.85;}
+    video.play().catch(()=>{});
+  }
+  video.addEventListener('playing',()=>video.parentElement.classList.add('video-ready'));
+  video.addEventListener('error',()=>video.parentElement.classList.remove('video-ready'));
+  new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{threshold:0}).observe(section);
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener('change',sync);
+})();
