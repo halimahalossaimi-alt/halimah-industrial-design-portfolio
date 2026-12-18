@@ -22,6 +22,9 @@
   };
   let chargeStart=0,chargeEnd=0;
   let strokes=[],nodes=[],holes=[],pending=false,gutter=0,projectRoute=null;
+  let aboutRoute=null, lastAboutScale=null;
+  // Translate only the existing reveal, leaving the scroll-driven camera scale in charge.
+  about.querySelectorAll('.reveal').forEach(el=>{el.style.transform='none';el.style.transitionProperty='opacity'});
   const clamp=n=>Math.max(0,Math.min(1,n));
   // Real layout positions, unaffected by entrance transforms or sticky stages.
   const box=el=>{let x=0,y=0,a=el;while(a){x+=a.offsetLeft;y+=a.offsetTop;a=a.offsetParent;}return {x,y,w:el.offsetWidth,h:el.offsetHeight}};
@@ -33,6 +36,35 @@
     e.style.strokeDasharray=len+' '+len;
     strokes.push({e,len,from,to:Math.max(from+1,to)});return e;
   };
+  function reshape(e,points,from,to){
+    const stroke=strokes.find(s=>s.e===e);if(!stroke)return;
+    e.setAttribute('d',points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '));
+    stroke.len=e.getTotalLength();stroke.from=from;stroke.to=Math.max(from+1,to);
+    e.style.strokeDasharray=stroke.len+' '+stroke.len;
+  }
+  function refreshAboutFrame(force=false){
+    if(!aboutRoute)return;
+    const W=document.documentElement.clientWidth, a=box(about), mobile=W<=700;
+    const p=clamp((innerHeight*.96-(a.y-scrollY))/(innerHeight*.78));
+    const eased=p*p*(3-2*p);
+    const scale=reduced.matches?1:(mobile ? .94+.08*eased : .82+.25*eased);
+    if(!force&&Math.abs(scale-(lastAboutScale??0))<.0003)return;
+    lastAboutScale=scale;
+    about.style.transformOrigin=mobile?'50% 0%':'50% 50%';
+    about.style.transform=scale===1?'none':`scale(${scale})`;
+    // Measure the actual transformed image, including object-fit, so the guide hugs its edges.
+    const rect=image.getBoundingClientRect();let w=rect.width,ht=rect.height;
+    if(image.naturalWidth&&image.naturalHeight){const f=Math.min(w/image.naturalWidth,ht/image.naturalHeight);w=image.naturalWidth*f;ht=image.naturalHeight*f}
+    const pad=3,left=rect.left+(rect.width-w)/2-pad,right=rect.left+(rect.width+w)/2+pad;
+    const top=scrollY+rect.top+(rect.height-ht)/2-pad,bottom=scrollY+rect.top+(rect.height+ht)/2+pad,mid=(left+right)/2;
+    const {heroEnd,approachY,entryTurn,firstY,entry,frameLeft,frameRight,exit,approach}=aboutRoute;
+    const entryY=Math.min(a.y-28,top-35),exitY=bottom+35;
+    reshape(entry,[[W/2,heroEnd],[W/2,entryY],[mid,entryY],[mid,top]],heroEnd,top);
+    reshape(frameLeft,[[mid,top],[left,top],[left,bottom],[mid,bottom]],top,bottom);
+    reshape(frameRight,[[mid,top],[right,top],[right,bottom],[mid,bottom]],top,bottom);
+    reshape(exit,[[mid,bottom],[mid,exitY],[gutter,exitY]],bottom,exitY+35);
+    reshape(approach,[[gutter,exitY],[gutter,approachY],[entryTurn,approachY],[entryTurn,firstY]],exitY,firstY);
+  }
   function build(){
     const W=document.documentElement.clientWidth, a=box(about), h=box(hero), img=box(image), ed=box(education), tl=box(timeline);
     let w=img.w, ht=img.h;
@@ -44,11 +76,11 @@
     svg.setAttribute('width',W);const ct=box(contact), ctTitle=box(contact.querySelector('h2')), contactEnd=ctTitle.y+ctTitle.h*.30;
     svg.setAttribute('height',Math.ceil(ct.y+ct.h));svg.replaceChildren();strokes=[];nodes=[];
     // Entry line, then two halves of the frame grow around the portrait together.
-    path([[W/2,heroEnd],[W/2,entryY],[mid,entryY],[mid,top]],heroEnd,top);
-    path([[mid,top],[left,top],[left,bottom],[mid,bottom]],top,bottom);
-    path([[mid,top],[right,top],[right,bottom],[mid,bottom]],top,bottom);
+    const entry=path([[W/2,heroEnd],[W/2,entryY],[mid,entryY],[mid,top]],heroEnd,top);
+    const frameLeft=path([[mid,top],[left,top],[left,bottom],[mid,bottom]],top,bottom);
+    const frameRight=path([[mid,top],[right,top],[right,bottom],[mid,bottom]],top,bottom);
     // Continue directly out of the portrait frame and down the project gutter.
-    path([[mid,bottom],[mid,exitY],[gutter,exitY]],bottom,exitY+35);
+    const exit=path([[mid,bottom],[mid,exitY],[gutter,exitY]],bottom,exitY+35);
     const first=measureGlyph(chargeWords[0],0);
     const lastWord=chargeWords.at(-1);
     const last=measureGlyph(lastWord,lastWord.textContent.toLowerCase().lastIndexOf('e'));
@@ -61,7 +93,8 @@
     chargeStart=first.y+30;
     chargeEnd=Math.max(chargeStart+130,last.y+70);
     const routeEnd=Math.max(chargeEnd+80,turnY+32);
-    path([[gutter,exitY],[gutter,approachY],[entryTurn,approachY],[entryTurn,first.y]],exitY,first.y);
+    const approach=path([[gutter,exitY],[gutter,approachY],[entryTurn,approachY],[entryTurn,first.y]],exitY,first.y);
+    aboutRoute={heroEnd,approachY,entryTurn,firstY:first.y,entry,frameLeft,frameRight,exit,approach};
     path([[entryTurn,first.y],[enterX,first.y]],first.y,chargeStart);
     path([[leaveX,last.y],[rightTurn,last.y],[rightTurn,turnY],[gutter,turnY]],chargeEnd,routeEnd);
     const projectLine=path([[gutter,turnY],[gutter,joinY]],routeEnd,joinY);
@@ -85,9 +118,11 @@
     ring.classList.add('journey-node','journey-end');
     ring.setAttribute('cx',gutter);ring.setAttribute('cy',contactEnd);ring.setAttribute('r',6);
     svg.append(ring);nodes.push({ring,y:contactEnd});
+    refreshAboutFrame(true);
     update();
   }
   function update(){
+    refreshAboutFrame();
     const tip=scrollY+innerHeight*.86;
     strokes.forEach(({e,len,from,to})=>{const progress=reduced.matches?1:clamp((tip-from)/(to-from));e.style.strokeDashoffset=(1-progress)*len;e.style.visibility=progress===0?'hidden':'visible';});
     nodes.forEach(({ring,y})=>{ring.style.opacity=reduced.matches||tip>=y?1:0});
