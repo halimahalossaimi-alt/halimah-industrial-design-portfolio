@@ -205,3 +205,28 @@ header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
 .scroll-hint{bottom:calc(28px + var(--hint-lift,0px));gap:16px}
 .scroll-hint i{height:50px;flex:none}
 @media(max-width:700px){.scroll-hint{bottom:calc(66px + var(--hint-lift,0px));gap:14px}.scroll-hint i{height:38px}}
+
+
+/* White gallery palette — sampled directly from Halimah's reference swatches. */
+:root{--paper:#FFFFFF;--panel:#F9F9F9;--line:#E6E6E6}
+.hero-sticky{background:linear-gradient(rgba(20,26,23,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,23,.035) 1px,transparent 1px),var(--panel);background-size:72px 72px}
+header{background:color-mix(in srgb,var(--paper) 96%,transparent)}
+
+/* Gallery walkthrough: the product approaches, holds in view, then moves past
+   the camera. Keep the text, guide markers and case-study links independently
+   readable and aligned, rather than scaling the whole sticky stage. */
+@media(prefers-reduced-motion:no-preference){
+  .project{height:190svh}
+  .project-visual>model-viewer,.project-visual>img,.project-visual>video{
+    transform:translate3d(0,var(--project-depth-y,0px),0) scale(var(--project-depth,1));
+    transform-origin:50% 50%;
+    transition:none;
+  }
+  .project-visual>img,.project-visual>video{
+    transform:translate3d(0,var(--project-depth-y,0px),0) rotateY(var(--rotation,0deg)) scale(var(--project-depth,1));
+  }
+  @media(max-width:700px){.project{height:165svh}}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-visual>model-viewer,.project-visual>img,.project-visual>video{transform:none}
+}
