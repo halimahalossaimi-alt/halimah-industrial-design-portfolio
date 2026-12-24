@@ -8,11 +8,11 @@ const projects=[
 ];
 // Atmospheric stock clips from Pexels; one per existing project, in project order.
 // Theo Decker — scooter riding: https://www.pexels.com/video/5321794/
-// Stas Knop — water ripples: https://www.pexels.com/video/1181911/
-// Alex Kad — dog running: https://www.pexels.com/video/4166347/
+// Ruslan Sikunov — leaves moving in the breeze: https://www.pexels.com/video/11529391/
+// K — close-up dog paws walking: https://www.pexels.com/video/5437113/
 // Polina — light through curtains: https://www.pexels.com/video/5644683/
 // Wave Stock Footage Free — sandy beach: https://www.pexels.com/video/34254263/
-const atmosphereClips=["https://videos.pexels.com/video-files/5321794/5321794-uhd_2560_1440_25fps.mp4","https://videos.pexels.com/video-files/1181911/1181911-hd_1366_720_24fps.mp4","https://videos.pexels.com/video-files/4166347/4166347-hd_1280_720_60fps.mp4","https://videos.pexels.com/video-files/5644683/5644683-hd_720_1280_25fps.mp4","https://videos.pexels.com/video-files/34254263/14514581_2560_1440_30fps.mp4"];
+const atmosphereClips=["https://videos.pexels.com/video-files/5321794/5321794-uhd_2560_1440_25fps.mp4","https://videos.pexels.com/video-files/11529391/11529391-hd_1920_1080_25fps.mp4","https://videos.pexels.com/video-files/5437113/5437113-hd_1280_720_24fps.mp4","https://videos.pexels.com/video-files/5644683/5644683-hd_720_1280_25fps.mp4","https://videos.pexels.com/video-files/34254263/14514581_2560_1440_30fps.mp4"];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelector('#projects-list').innerHTML=projects.map((p,i)=>`<section class="project" data-project="${p.url.replace('.html','')}" data-render-hq="${Boolean(window.HAPortfolioRenders?.[p.url.replace('.html','')])}" aria-label="${p.name}" style="--bg:${p.bg};--prior-bg:${i?projects[i-1].bg:"var(--paper)"};--fg:var(--ink)"><div class="project-stage"><div class="project-atmosphere" aria-hidden="true"><video class="atmosphere-video" data-src="${atmosphereClips[i]}" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video></div><div class="chapter-meta">${i+1} / ${projects.length}</div><div class="project-info"><p class="kicker">${p.tag}</p><h3>${p.name}</h3><p>${p.desc}</p><a href="${caseBase+p.url}">View project</a></div><div class="project-visual"><div class="render-cutout"><img src="${window.HAPortfolioRenders?.[p.url.replace('.html','')] || p.image}" alt="${p.name} product rendering" loading="lazy" decoding="async"></div></div><div class="project-rail"><i></i></div></div></section>`).join('');
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),ease=n=>n*n*(3-2*n);
@@ -75,7 +75,7 @@ if(lastScroll!==y){connectors.forEach(connector=>{const c=connector.getBoundingC
  const entries=[...document.querySelectorAll('.atmosphere-video')].map(video=>({video,visible:false}));
  const sync=({video,visible})=>{
    if(!visible||document.hidden||motion.matches){video.pause();return;}
-   if(!video.getAttribute('src')){video.src=video.dataset.src;video.muted=true;video.defaultMuted=true;}
+   if(!video.getAttribute('src')){video.src=video.dataset.src;video.muted=true;video.defaultMuted=true;video.defaultPlaybackRate=.75;video.playbackRate=.75;}
    video.play().catch(()=>{});
  };
  const observer=new IntersectionObserver(changes=>{changes.forEach(change=>{
