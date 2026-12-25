@@ -1,4 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Industrial design portfolio by Halimah Alossaimi."><title>Halimah Alossaimi — Industrial Design</title><link rel="stylesheet" href="motion-home/style.css?v=cinematic-atmosphere-1"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Industrial design portfolio by Halimah Alossaimi."><title>Halimah Alossaimi — Industrial Design</title><link rel="stylesheet" href="motion-home/style.css?v=cinematic-atmosphere-1"><style>
+/* Cinematic chapter intro with automatic full-render reveal. */
+.project-stage{grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:3vw}
+.project .project-info{opacity:1;transform:none}
+.project .project-visual{width:100%;height:auto;max-height:none;min-height:0;display:grid;align-content:center;justify-items:stretch;perspective:none}
+.project .project-visual .reveal-render{position:relative;display:block;width:100%;max-width:100%;aspect-ratio:16/9;border:0;padding:0;background:#e7e7e7;cursor:pointer;overflow:hidden;color:var(--ink);text-align:left;font:inherit;isolation:isolate}
+.project .reveal-render .project-atmosphere{position:absolute;inset:0;opacity:0;mask-image:none;filter:none;z-index:1;transition:opacity .48s ease;background:none;pointer-events:none;display:block}
+.project .reveal-render .project-atmosphere.video-ready{opacity:1}
+.project .reveal-render .atmosphere-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1) contrast(.93) brightness(.99);opacity:1;mix-blend-mode:normal;transform:none;transition:none}
+.project .reveal-render .full-render{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;clip-path:none;mix-blend-mode:normal;transform:none;opacity:1;z-index:0;transition:none;background:#e7e7e7}
+.project .reveal-render .reveal-caption{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);padding:10px 13px;font-size:11px;font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.06em;line-height:1.2;border:1px solid #10120f14}
+.reveal-caption::before{content:"";width:8px;height:8px;background:var(--lime);border-radius:50%;flex:none}
+/* Magnify only the surrounding studio composition; keep the complete product and shadow. */
+.project[data-project="pawtro"] .reveal-render .full-render{transform:scale(1.85);transform-origin:49% 50%}
+.project[data-project="solvo"] .reveal-render .full-render{transform:translateX(8%) scale(1.65);transform-origin:40% 54%}
+.project .reveal-render .label-shown{display:none}
+.project .reveal-render[aria-pressed="true"] .project-atmosphere,.project .reveal-render:not([data-manual-footage]):focus-visible .project-atmosphere{opacity:0}
+.project .reveal-render[aria-pressed="true"] .label-default,.project .reveal-render:not([data-manual-footage]):focus-visible .label-default{display:none}
+.project .reveal-render[aria-pressed="true"] .label-shown,.project .reveal-render:not([data-manual-footage]):focus-visible .label-shown{display:inline}
+.project .reveal-render:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+  .project .reveal-render:not([data-manual-footage]):hover .project-atmosphere{opacity:0}
+  .project .reveal-render:not([data-manual-footage]):hover .label-default{display:none}
+  .project .reveal-render:not([data-manual-footage]):hover .label-shown{display:inline}
+}
+@media(max-width:700px){
+  .project-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:clamp(12px,3vh,24px);padding-bottom:40px}
+  .project .project-visual{grid-row:1;height:100%;max-height:none}
+  .project .reveal-render .reveal-caption{font-size:10px;padding:7px 9px;right:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .project .reveal-render .project-atmosphere{display:none}
+  .project .reveal-render .label-default{display:none}
+  .project .reveal-render .label-shown{display:inline}
+  .project .reveal-render{cursor:default}
+}
+</style></head>
 <body><header id="nav"><a class="wordmark" href="#home">Halimah Alossaimi<canvas id="brand-smile" class="brand-smile" aria-hidden="true" width="26" height="26"></canvas></a><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></header>
 <main><section id="home" class="hero scroll-chapter"><div class="hero-sticky"><canvas id="studio-backdrop" aria-hidden="true"></canvas><canvas id="particles" aria-label="Particle portrait of Halimah Alossaimi"></canvas><div class="hero-title"><h1><span>Industrial</span><span>Design</span><span>Portfolio.</span></h1></div><div class="scroll-hint"><span>Scroll to explore</span><i></i></div></div></section>
 <div class="connector" aria-hidden="true"><i></i></div>
@@ -7,4 +43,85 @@
 <section id="projects" class="projects-head section-pad"><p class="kicker">Selected projects</p><h2>Designed to<br><em>make a difference.</em></h2><p>Explore the work as you scroll.</p></section>
 <div id="projects-list"></div>
 <section id="education" class="education section-pad"><div class="education-left"><p class="kicker">Education journey</p><h2>Different paths.<br><em>One purpose.</em></h2><p class="education-instruction">Select a milestone to explore each step.</p></div><div class="timeline"><div class="timeline-progress"></div><article class="education-step"><details class="milestone-detail"><summary><span>2012</span><h3>High school diploma</h3><p>Science track</p></summary><div class="milestone-expanded"><p>Focused on science coursework, including math, biology, chemistry, and physics.</p></div></details></article><article class="education-step"><details class="milestone-detail"><summary><span>2020</span><h3>B.S. Health, Wellness &amp; Fitness</h3><p>University of Wisconsin–Stout · Human factors and movement science</p></summary><div class="milestone-expanded"><p class="milestone-focus">Human-centered foundation</p><p>Human factors, movement science, and ergonomic awareness.</p></div></details></article><article class="education-step"><details class="milestone-detail"><summary><span>2023</span><h3>A.A.S. Digital Marketing</h3><p>Chippewa Valley Technical College · Communication and strategy</p></summary><div class="milestone-expanded"><p>Marketing strategy, digital communication, and branding fundamentals.</p></div></details></article><article class="education-step"><details class="milestone-detail"><summary><span>2024</span><h3>Graphic Design Studies</h3><p>Chippewa Valley Technical College · Visual systems and typography</p></summary><div class="milestone-expanded"><p class="milestone-focus">One-year completion</p><p>Visual systems, typography, layout, and digital communication.</p></div></details></article><article class="education-step"><details class="milestone-detail"><summary><span>2025–2027</span><h3>Master of Industrial Design</h3><p>Arizona State University · Expected graduation April 2027</p></summary><div class="milestone-expanded"><p class="milestone-focus">Arizona State University · expected April 2027</p><p>Life-centered design, design research, CAD, prototyping, and testing.</p></div></details></article></div></section>
-<section id="contact" class="contact section-pad"><p class="kicker">Contact</p><h2>Let's work<br><em>together.</em></h2><div class="contact-links"><a href="mailto:Halimah@lossaimi.net">Email me</a><a href="tel:+16513479854">651-347-9854</a><a href="https://www.linkedin.com/in/halimahalossaimi" target="_blank" rel="noreferrer">LinkedIn</a></div><footer><span>Halimah Alossaimi · Industrial design</span><a href="#home">Back to top</a></footer></section></main><svg id="journey-guide" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg><script src="motion-home/render-fero-hq.js?v=1"></script><script src="motion-home/render-revive-hq.js?v=1"></script><script src="motion-home/render-pawtro-hq.js?v=1"></script><script src="motion-home/render-autera-hq.js?v=1"></script><script src="motion-home/render-solvo-hq.js?v=1"></script><script src="motion-home/motion.js?v=cinematic-atmosphere-1"></script><script src="motion-home/journey.js?v=about-camera-zoom-1"></script><script src="motion-home/brand-mark.js?v=3"></script><script src="motion-home/studio-backdrop.js?v=particle-identity-1"></script></body></html>
+<section id="contact" class="contact section-pad"><p class="kicker">Contact</p><h2>Let's work<br><em>together.</em></h2><div class="contact-links"><a href="mailto:Halimah@lossaimi.net">Email me</a><a href="tel:+16513479854">651-347-9854</a><a href="https://www.linkedin.com/in/halimahalossaimi" target="_blank" rel="noreferrer">LinkedIn</a></div><footer><span>Halimah Alossaimi · Industrial design</span><a href="#home">Back to top</a></footer></section></main><svg id="journey-guide" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg><script src="motion-home/render-fero-hq.js?v=1"></script><script src="motion-home/render-revive-hq.js?v=1"></script><script src="motion-home/render-pawtro-hq.js?v=1"></script><script src="motion-home/render-autera-hq.js?v=1"></script><script src="motion-home/render-solvo-hq.js?v=1"></script><script src="motion-home/motion.js?v=cinematic-atmosphere-1"></script><script src="motion-home/journey.js?v=about-camera-zoom-1"></script><script src="motion-home/brand-mark.js?v=3"></script><script src="motion-home/studio-backdrop.js?v=particle-identity-1"></script><script>
+(() => {
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const hover=matchMedia('(hover:hover) and (pointer:fine)');
+  const originals={
+    fero:window.HAPortfolioRenders?.fero||'assets/fero-process/hero-claret.webp',
+    revive:'assets/portfolio/revive-final-product-render.webp',
+    pawtro:window.HAPortfolioRenders?.pawtro||'assets/portfolio/pawtro-boot-render.jpg',
+    autera:'assets/portfolio/autera-intro.webp',
+    solvo:'assets/portfolio/solvo-intro.webp'
+  };
+  const entries=[];
+  const clearTimer=item=>{clearTimeout(item.timer);item.timer=null};
+  const show=(item,value)=>{
+    item.button.setAttribute('aria-pressed',String(value));
+    item.button.setAttribute('aria-label',value?'Show '+item.name+' experience footage':'Reveal '+item.name+' product render');
+    item.shown.textContent=value?'Show footage':'Product render';
+  };
+  function schedule(item){
+    clearTimer(item);
+    if(motion.matches||document.hidden||item.ratio<.65||item.manual||item.done)return;
+    item.timer=setTimeout(()=>{
+      item.timer=null;
+      if(document.hidden||item.ratio<.65||item.manual||motion.matches)return;
+      item.done=true;show(item,true);
+    },2500);
+  }
+  const observer=new IntersectionObserver(changes=>{
+    changes.forEach(change=>{
+      const item=entries.find(x=>x.button===change.target);
+      if(!item)return;
+      item.ratio=change.intersectionRatio;
+      if(item.ratio<.15){
+        clearTimer(item);item.done=false;item.manual=false;
+        item.button.removeAttribute('data-manual-footage');show(item,false);
+      }else if(item.ratio>=.65){schedule(item)}
+      else clearTimer(item);
+    })
+  },{threshold:[0,.15,.65]});
+  document.querySelectorAll('.project').forEach(chapter=>{
+    const key=chapter.dataset.project;
+    const visual=chapter.querySelector('.project-visual');
+    const atmosphere=chapter.querySelector('.project-atmosphere');
+    const name=chapter.querySelector('h3').textContent;
+    const original=originals[key];
+    if(!visual||!atmosphere||!original)return;
+    const button=document.createElement('button');
+    button.type='button';button.className='reveal-render';
+    const img=document.createElement('img');
+    img.className='full-render';img.src=original;img.alt=name+' — complete studio render';img.loading='lazy';img.decoding='async';
+    const caption=document.createElement('span');
+    caption.className='reveal-caption';caption.setAttribute('aria-hidden','true');
+    const label=document.createElement('span');label.className='label-default';
+    const shown=document.createElement('span');shown.className='label-shown';
+    caption.append(label,shown);button.append(img,atmosphere,caption);visual.replaceChildren(button);
+    const item={button,label,shown,name,ratio:0,timer:null,manual:false,done:false};
+    entries.push(item);show(item,false);
+    button.addEventListener('click',()=>{
+      clearTimer(item);item.manual=true;
+      const next=button.getAttribute('aria-pressed')!=='true';
+      button.toggleAttribute('data-manual-footage',!next);
+      show(item,next);
+    });
+    button.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){
+        clearTimer(item);item.manual=true;button.setAttribute('data-manual-footage','');show(item,false);
+      }
+    });
+    observer.observe(button);
+  });
+  function refresh(){
+    for(const item of entries){
+      item.button.disabled=motion.matches;
+      item.label.textContent=hover.matches?'Hover to reveal':'Tap to reveal';
+      if(motion.matches){clearTimer(item);show(item,true);item.shown.textContent='Product render'}
+      else if(!item.manual){item.done=false;show(item,false);schedule(item)}
+    }
+  }
+  document.addEventListener('visibilitychange',()=>entries.forEach(schedule));
+  motion.addEventListener('change',refresh);hover.addEventListener('change',refresh);refresh();
+})();
+</script></body></html>
